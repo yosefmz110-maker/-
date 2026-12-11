@@ -1,0 +1,3975 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#22201D" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>فیدیبو پلاس توربو | Fidibo Plus Turbo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================
+       1. FIDIBO ESPRESSO THEME TOKENS (100% INTERNAL CSS)
+       ========================================================= */
+    :root {
+      --bg-app: #22201D;
+      --bg-card: #2E2B27;
+      --bg-elev: #36322D;
+      --bg-seg: #34302B;
+      --border: #3E3A34;
+      --text-main: #F3F0EC;
+      --text-muted: #9E9991;
+      --accent-blue: #5BA4F5;
+      --accent-purple: #8B75D6;
+      --accent-green: #38B884;
+      --accent-amber: #F5B841;
+      --accent-danger: #EF5350;
+      --font-ui: 'Vazirmatn', Tahoma, Arial, sans-serif;
+      --nav-h: 66px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #141311;
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      direction: rtl;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+      border: none;
+      outline: none;
+      background: none;
+    }
+
+    button, [data-action] {
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Non-interactive overlays MUST NEVER intercept taps */
+    #brightnessDimmer,
+    #toastBox,
+    #longPressRing,
+    #curlFlapLayer,
+    #underPageLayer {
+      pointer-events: none !important;
+    }
+
+    /* =========================================================
+       2. APP SHELL, STICKY HEADER & SEGMENTED SWITCHER
+       ========================================================= */
+    #appShell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 18px);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(34, 32, 29, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 14px 16px 10px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .v-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+    }
+    .icon-btn:active { background: var(--bg-elev); }
+    .icon-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .sync-dot {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      border: 1.5px solid var(--bg-app);
+    }
+
+    .seg-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--bg-seg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .seg-btn.active {
+      background: #F3F0EC;
+      color: #22201D;
+    }
+
+    /* =========================================================
+       3. VIEWS, BOOK CAROUSEL, 2+3 TILES & SHELVES
+       ========================================================= */
+    .tab-view {
+      padding: 12px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      padding: 6px 4px;
+    }
+
+    .carousel {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .carousel::-webkit-scrollbar { display: none; }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .book-card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 12px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .book-card.carousel-item {
+      width: 154px;
+      min-width: 154px;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+    }
+
+    .cover-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 7px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-art {
+      width: 100%;
+      height: 100%;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FFFFFF;
+      position: relative;
+    }
+    .cover-art::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.48));
+      pointer-events: none;
+    }
+    .cover-art > * { position: relative; z-index: 1; }
+    .cover-badge { align-self: flex-start; font-size: 9px; font-weight: 800; background: rgba(0,0,0,0.38); padding: 2px 6px; border-radius: 4px; }
+    .cover-title { font-size: 13.5px; font-weight: 800; line-height: 1.45; text-align: center; text-shadow: 0 2px 6px rgba(0,0,0,0.5); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .cover-author { font-size: 10px; text-align: center; opacity: 0.9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .prog-track {
+      position: relative;
+      width: 100%;
+      height: 3px;
+      background: #46423C;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+    .prog-fill {
+      position: relative;
+      height: 100%;
+      background: #F3F0EC;
+      border-radius: 99px;
+    }
+    .prog-fill.has-prog::after {
+      content: '';
+      position: absolute;
+      left: -2px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 24px;
+    }
+    .card-pct { font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+    .card-foot-left { display: flex; align-items: center; gap: 6px; }
+    .dots-btn {
+      width: 30px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .dots-btn:active { background: var(--bg-elev); }
+
+    /* 2 + 3 Shortcut Tiles */
+    .tiles-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tiles-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .tile-btn {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      text-align: right;
+      min-height: 82px;
+    }
+    .tile-btn:active { background: var(--bg-elev); }
+    .tile-lbl { font-size: 13px; font-weight: 700; margin-top: 10px; }
+
+    /* Shelves */
+    .new-shelf-card, .shelf-card {
+      width: 100%;
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: right;
+      margin-bottom: 10px;
+    }
+    .new-shelf-card:active, .shelf-card:active { background: var(--bg-elev); }
+
+    .dashed-plus-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      border: 1.5px dashed #6B655E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .shelf-stack { position: relative; width: 64px; height: 82px; flex-shrink: 0; }
+    .shelf-stack-b2 { position: absolute; top: 6px; left: 0; width: 52px; height: 70px; border-radius: 5px; background: #4A4640; transform: rotate(-7deg); }
+    .shelf-stack-b1 { position: absolute; top: 3px; left: 4px; width: 54px; height: 74px; border-radius: 5px; background: #5E5951; transform: rotate(-3deg); }
+    .shelf-stack-front {
+      position: absolute; top: 0; right: 0; width: 56px; height: 80px; border-radius: 6px; overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center;
+      padding: 4px; text-align: center; font-size: 9px; font-weight: 800; color: #FFFFFF;
+    }
+    .shelf-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .shelf-title { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .shelf-meta { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); }
+    .owner-avatar {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--accent-green); color: #FFFFFF;
+      font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* =========================================================
+       4. FIXED 4-TAB BOTTOM NAVIGATION
+       ========================================================= */
+    #bottomNav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: rgba(34, 32, 29, 0.97);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+    }
+
+    .bnav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .bnav-pill {
+      padding: 4px 16px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bnav-pill svg {
+      width: 21px; height: 21px; stroke: currentColor; fill: none;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .bnav-btn.active { color: #FFFFFF; font-weight: 800; }
+    .bnav-btn.active .bnav-pill { background: #3A3631; }
+
+    /* =========================================================
+       5. PANELS, INPUTS, BUTTONS & CHIPS
+       ========================================================= */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .input-field {
+      width: 100%;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+    .input-field:focus { border-color: var(--accent-blue); }
+
+    .btn-primary {
+      background: #F3F0EC;
+      color: #22201D;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 11px 16px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-secondary {
+      background: var(--bg-elev);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-danger {
+      background: rgba(239, 83, 80, 0.16);
+      color: #FF8A80;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+    }
+
+    .chips-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .chips-row::-webkit-scrollbar { display: none; }
+    .chip-btn {
+      flex-shrink: 0; padding: 7px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
+      background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border);
+    }
+    .chip-btn.active { background: #F3F0EC; color: #22201D; border-color: #F3F0EC; }
+
+    /* =========================================================
+       6. FULLSCREEN READER, 3D PAGE-CURL & ZOOM-OUT CHROME
+       ========================================================= */
+    #readerView {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--bg-app);
+      color: var(--text-main);
+      flex-direction: column;
+    }
+    #readerView.open { display: flex; }
+
+    #readerChrome {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 66;
+      pointer-events: none;
+    }
+    #readerChrome.open { display: block; }
+    #readerChrome > * { pointer-events: auto; }
+
+    #readerTopBar {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 680px;
+      background: #2A2723;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hud-book-title {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #zoomCarouselWrap {
+      position: fixed;
+      top: 104px;
+      bottom: 98px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      overflow: hidden;
+      padding: 6px 0;
+    }
+
+    .zoom-card {
+      position: relative;
+      height: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 26px 14px 10px;
+      flex-shrink: 0;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .zoom-card.center { width: 68%; border: 1.5px solid #7A746D; }
+    .zoom-card.side { width: 60%; opacity: 0.48; border: 1px solid #3E3A34; }
+    .zoom-card-text { flex: 1; overflow: hidden; font-size: 12px; line-height: 1.75; }
+    .zoom-card-foot { text-align: center; font-size: 12px; font-weight: 700; padding-top: 6px; opacity: 0.8; }
+
+    .bm-ribbon {
+      position: absolute; top: 0; left: 14px; width: 26px; height: 32px;
+      display: flex; align-items: center; justify-content: center; color: #6B655E; z-index: 2;
+    }
+    .bm-ribbon.active { color: var(--accent-blue); }
+
+    #readerBottomBar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 680px;
+      background: rgba(34, 32, 29, 0.96);
+      padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #readerTouchArea {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    #readerPageCard {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #paginatedViewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .page-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding-top: 28px;
+      padding-bottom: 6px;
+    }
+    #underPageLayer { z-index: 1; display: none; }
+    #activePageLayer { z-index: 2; clip-path: none; -webkit-clip-path: none; }
+    #curlFlapLayer { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; display: none; }
+
+    #scrollViewport { width: 100%; flex: 1; overflow-y: auto; padding-top: 28px; padding-bottom: 52px; }
+    .reader-prose { width: 100%; flex: 1; overflow: hidden; }
+    .reader-p {
+      margin: 0 0 0.72em 0;
+      text-indent: 0 !important;
+      word-spacing: normal !important;
+      letter-spacing: normal !important;
+      overflow-wrap: break-word;
+    }
+    .reader-ch-title {
+      font-weight: 800;
+      font-size: 1.35em;
+      line-height: 1.5;
+      margin: 0 0 14px 0;
+      text-align: right;
+    }
+
+    #readerPageFooter {
+      height: 40px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0.78;
+    }
+
+    /* Selection, Highlights & Footnotes */
+    .w { display: inline; border-radius: 4px; }
+    .w-sel { background: rgba(91, 164, 245, 0.36) !important; box-shadow: 0 0 0 1px rgba(91, 164, 245, 0.7); }
+    .w-hl-yellow { background: rgba(245, 200, 66, 0.32); border-bottom: 2px solid #F5C842; }
+    .w-hl-green  { background: rgba(56, 184, 132, 0.30); border-bottom: 2px solid #38B884; }
+    .w-hl-blue   { background: rgba(91, 164, 245, 0.32); border-bottom: 2px solid #5BA4F5; }
+    .w-hl-pink   { background: rgba(232, 107, 138, 0.32); border-bottom: 2px solid #E86B8A; }
+
+    .fn-badge {
+      display: inline;
+      color: var(--accent-blue);
+      font-weight: 700;
+      font-size: 0.86em;
+      padding: 0 3px;
+      border-radius: 4px;
+    }
+    .fn-badge:active { background: rgba(91, 164, 245, 0.22); }
+
+    #footnotePopup {
+      display: none;
+      position: fixed;
+      z-index: 95;
+      background: #F5F3EF;
+      color: #1E1C1A;
+      border-radius: 12px;
+      padding: 10px 14px;
+      max-width: min(300px, calc(100vw - 28px));
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.6;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+    }
+    #footnotePopup.open { display: block; }
+
+    #longPressRing {
+      display: none;
+      position: fixed;
+      z-index: 94;
+      width: 50px;
+      height: 50px;
+      transform: translate(-50%, -135%);
+    }
+    #longPressRing.open { display: block; }
+
+    #highlightBar {
+      display: none;
+      position: fixed;
+      z-index: 72;
+      background: rgba(28, 26, 23, 0.97);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 8px 10px;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+    #highlightBar.open { display: flex; }
+    .hl-dot { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.75); }
+
+    /* =========================================================
+       7. SHEETS, SETTINGS, TOC & MODALS (STRICT display:none)
+       ========================================================= */
+    .sheet-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      background: rgba(0, 0, 0, 0.52);
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .sheet-overlay.open { display: flex; }
+
+    .bottom-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: #2A2723;
+      border-top: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      max-height: 82dvh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .sheet-handle { width: 38px; height: 4px; border-radius: 99px; background: #5A544C; margin: 10px auto 6px; }
+    .sheet-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); }
+    .sheet-tab-btn { padding: 12px; font-size: 13.5px; font-weight: 700; color: var(--text-muted); border-bottom: 2px solid transparent; }
+    .sheet-tab-btn.active { color: #FFFFFF; border-bottom-color: #FFFFFF; }
+    .sheet-body { padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+
+    .font-pills-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .font-pills-row::-webkit-scrollbar { display: none; }
+    .font-pill { flex-shrink: 0; padding: 9px 16px; border-radius: 10px; border: 1px solid #4A4640; font-size: 13px; font-weight: 700; }
+    .font-pill.active { background: #F3F0EC; color: #22201D; border-color: #F3F0EC; }
+
+    .outlined-pill {
+      border: 1px solid #4A4640; border-radius: 10px; padding: 6px 10px;
+      display: flex; align-items: center; justify-content: space-between; min-height: 44px;
+    }
+    .pill-icon-btn { width: 32px; height: 32px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; }
+    .pill-icon-btn.active { background: #4A4640; }
+
+    .theme-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .theme-swatch {
+      height: 42px; border-radius: 8px; border: 1.5px solid #4A4640;
+      font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center;
+    }
+    .theme-swatch.active { border-color: #FFFFFF; }
+
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; font-weight: 600;
+    }
+    .switch {
+      position: relative; width: 48px; height: 26px; border-radius: 99px;
+      background: #36322D; border: 1.5px solid #6E685F; flex-shrink: 0;
+    }
+    .switch::after {
+      content: ''; position: absolute; top: 3px; left: 3px; width: 17px; height: 17px;
+      border-radius: 50%; background: #8B847B; transition: transform 0.2s ease;
+    }
+    .switch.on { background: #F3F0EC; border-color: #F3F0EC; }
+    .switch.on::after { transform: translateX(22px); background: #22201D; }
+
+    input[type="range"].fidibo-range {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 3px; border-radius: 99px; background: #4E4942;
+    }
+    input[type="range"].fidibo-range::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF;
+    }
+
+    .toc-item {
+      width: 100%; padding: 13px 4px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; text-align: right; font-size: 14px; font-weight: 600;
+    }
+    .toc-item.active { color: var(--accent-blue); font-weight: 800; }
+
+    .action-btn {
+      width: 100%; text-align: right; padding: 12px 14px; border-radius: 10px;
+      font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 10px;
+    }
+    .action-btn:active { background: rgba(255, 255, 255, 0.06); }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(0, 0, 0, 0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 410px;
+      max-height: 85dvh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .page-grid-overview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .page-grid-cell {
+      background: var(--bg-app); border: 1px solid var(--border); border-radius: 8px; padding: 8px;
+      aspect-ratio: 2 / 3; display: flex; flex-direction: column; justify-content: space-between;
+      text-align: right; font-size: 9px; line-height: 1.5; overflow: hidden;
+    }
+    .page-grid-cell.active { border-color: var(--accent-blue); }
+
+    #brightnessDimmer { position: fixed; inset: 0; z-index: 9980; background: #000; opacity: 0; }
+    #toastBox {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 9990;
+      width: calc(100% - 28px); max-width: 420px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .toast-item {
+      background: rgba(46, 43, 39, 0.97); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; font-size: 12.5px; font-weight: 700; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      display: flex; align-items: center; gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="brightnessDimmer"></div>
+  <div id="toastBox"></div>
+
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="appShell">
+    <header class="app-header">
+      <div class="header-row">
+        <div class="header-right">
+          <button type="button" id="headerBackBtn" data-action="go-back" class="icon-btn hidden" aria-label="بازگشت">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <h1 id="mainHeading" class="header-title">کتابخانهٔ من</h1>
+        </div>
+        <div class="header-left">
+          <button type="button" data-action="nav-tab" data-tab="fidiplus" class="icon-btn" title="تبدیل PDF جدید">
+            <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          </button>
+          <span class="v-divider"></span>
+          <button type="button" data-action="open-modal" data-modal="profileModal" class="icon-btn" title="پروفایل و همگام‌سازی">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span id="syncDotBadge" class="sync-dot"></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="librarySegBar" class="seg-bar">
+        <button type="button" id="seg-books" data-action="switch-seg" data-seg="books" class="seg-btn active">کتاب‌ها</button>
+        <button type="button" id="seg-podcasts" data-action="switch-seg" data-seg="podcasts" class="seg-btn">پادکست‌ها</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: کتابخانهٔ من -->
+    <main id="view-library" class="tab-view">
+      <div id="segBody-books" style="display:flex;flex-direction:column;gap:20px;">
+        <section>
+          <div class="sec-head">
+            <h2 class="sec-title">همهٔ کتاب‌های من</h2>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button type="button" data-action="nav-tab" data-tab="fidiplus" class="btn-secondary" style="padding:5px 10px;font-size:12px;color:var(--accent-blue);border-color:rgba(91,164,245,0.35);">+ افزودن کتاب</button>
+              <button type="button" data-action="open-sub" data-type="collection" data-filter="all" data-title="همهٔ کتاب‌های من" class="more-link">
+                <span>بیشتر</span><span>‹</span>
+              </button>
+            </div>
+          </div>
+          <div id="libraryCarousel" class="carousel"></div>
+        </section>
+
+        <!-- Exact 2 + 3 Shortcut Tiles Grid -->
+        <section>
+          <div class="tiles-row-2">
+            <button type="button" data-action="nav-tab" data-tab="fidiplus" class="tile-btn">
+              <span style="color:var(--accent-purple);"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2z"/></svg></span>
+              <span class="tile-lbl">فیدی‌پلاس</span>
+            </button>
+            <button type="button" data-action="open-sub" data-type="bookmarks" data-title="نشان‌شده‌ها" class="tile-btn">
+              <span><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.9"><path d="M6 4h12v17l-6-4-6 4V4z"/></svg></span>
+              <span class="tile-lbl">نشان‌شده‌ها</span>
+            </button>
+          </div>
+          <div class="tiles-row-3">
+            <button type="button" data-action="open-sub" data-type="collection" data-filter="downloaded" data-title="دانلودشده‌ها" class="tile-btn">
+              <span><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/><path d="M9.5 14.5l2 2 4-4"/></svg></span>
+              <span class="tile-lbl">دانلودشده‌ها</span>
+            </button>
+            <button type="button" data-action="open-sub" data-type="collection" data-filter="finished" data-title="مطالعه‌شده‌ها" class="tile-btn">
+              <span><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2V5z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8V5z"/></svg></span>
+              <span class="tile-lbl">مطالعه‌شده‌ها</span>
+            </button>
+            <button type="button" data-action="open-sub" data-type="collection" data-filter="trash" data-title="حذف‌شده‌ها" class="tile-btn">
+              <span><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></span>
+              <span class="tile-lbl">حذف‌شده‌ها</span>
+            </button>
+          </div>
+        </section>
+
+        <section>
+          <div class="sec-head"><h2 class="sec-title">قفسه‌های من</h2></div>
+          <button type="button" data-action="open-create-shelf" class="new-shelf-card">
+            <div class="dashed-plus-box">+</div>
+            <div>
+              <div style="font-size:14.5px;font-weight:800;">قفسهٔ جدید</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">به کمک قفسه‌ها، کتاب‌هایت را منظم کن.</div>
+            </div>
+          </button>
+          <div id="shelvesList"></div>
+        </section>
+      </div>
+
+      <div id="segBody-podcasts" class="hidden">
+        <div class="panel" style="text-align:center;padding:30px 16px;align-items:center;">
+          <div style="font-size:32px;">🎧</div>
+          <div style="font-size:14.5px;font-weight:800;">پادکست‌های من</div>
+          <div style="font-size:12px;color:var(--text-muted);line-height:1.8;">هنوز پادکستی اضافه نشده است. می‌توانید به بخش کتاب‌ها برگردید.</div>
+          <button type="button" data-action="switch-seg" data-seg="books" class="btn-primary">بازگشت به کتاب‌ها</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 2: دسته‌ها -->
+    <main id="view-categories" class="tab-view hidden">
+      <input id="catSearch" type="text" class="input-field" placeholder="جست‌وجو در عنوان یا نویسنده..." />
+      <div id="catChips" class="chips-row"></div>
+      <div id="catGrid" class="books-grid"></div>
+    </main>
+
+    <!-- TAB 3: فیدی‌پلاس (مبدل توربو PDF به EPUB 3.0) -->
+    <main id="view-fidiplus" class="tab-view hidden">
+      <div class="panel" style="background:linear-gradient(135deg, rgba(139,117,214,0.22), rgba(46,43,39,0.95));border-color:rgba(139,117,214,0.4);">
+        <div style="font-size:12.5px;font-weight:800;color:#B4A7FF;">✦ فیدی‌پلاس — مبدل توربو PDF به EPUB 3.0</div>
+        <div style="font-size:15px;font-weight:800;">تبدیل هوشمند PDF فارسی (حتی اسکن‌شده و فونت قدیمی)</div>
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.7;">
+          تشخیص خودکار متن خراب، OCR بینایی Gemini، حذف بی‌صدای صفحات خالی و شناسنامه، پاورقی‌های شناور و تشخیص دقیق سرفصل‌ها.
+        </div>
+      </div>
+
+      <div class="panel" style="border-style:dashed;text-align:center;align-items:center;padding:24px 14px;">
+        <input type="file" id="pdfInput" accept=".pdf,.txt,.epub,application/pdf,text/plain,application/epub+zip" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;" />
+        <div style="font-size:30px;">📄</div>
+        <div style="font-size:14px;font-weight:800;">فایل PDF، EPUB یا TXT خود را انتخاب کنید</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
+          <button type="button" data-action="pick-file" class="btn-primary">انتخاب فایل PDF / EPUB / TXT</button>
+          <button type="button" data-action="manual-text" class="btn-secondary">ورود متن مستقیم</button>
+        </div>
+      </div>
+
+      <div id="pdfCfgCard" class="panel hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:13px;">تنظیمات تبدیل توربو</strong>
+          <span id="pdfPagesBadge" style="font-size:11.5px;color:var(--accent-blue);font-weight:700;">۰ صفحه</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;">
+          <label style="background:var(--bg-elev);padding:9px 10px;border-radius:9px;cursor:pointer;">
+            <input type="radio" name="convMode" value="auto" checked /> <strong>هوشمند خودکار</strong> (متن بومی + OCR خودکار برای صفحات اسکن‌شده)
+          </label>
+          <label style="background:var(--bg-app);padding:9px 10px;border-radius:9px;cursor:pointer;">
+            <input type="radio" name="convMode" value="ai" /> <strong>OCR هوشمند کامل</strong> (برای PDF اسکن‌شده و فونت قدیمی)
+          </label>
+          <label style="background:var(--bg-app);padding:9px 10px;border-radius:9px;cursor:pointer;">
+            <input type="radio" name="convMode" value="translate" /> <strong>موتور ترجمه سریع انگلیسی به فارسی</strong> (ترجمه روان و مستقیم)
+          </label>
+          <label style="background:var(--bg-app);padding:9px 10px;border-radius:9px;cursor:pointer;">
+            <input type="radio" name="convMode" value="fast" /> <strong>استخراج سریع متن</strong> (فقط متن بومی PDF بدون OCR)
+          </label>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input id="convTitle" type="text" class="input-field" placeholder="عنوان کتاب" />
+          <input id="convAuthor" type="text" class="input-field" placeholder="نویسنده" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input id="convStart" type="number" min="1" value="1" class="input-field" placeholder="از صفحه" />
+          <input id="convEnd" type="number" min="1" value="8" class="input-field" placeholder="تا صفحه" />
+        </div>
+        <input id="convApiKey" type="password" class="input-field" placeholder="کلید API جمنای (برای OCR/ترجمه — روی گوشی شما ذخیره می‌شود)" />
+        <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;background:var(--bg-elev);padding:10px;border-radius:10px;cursor:pointer;">
+          <input id="convStrictFasl" type="checkbox" checked />
+          <span><strong>فقط سرفصل‌های دارای کلمه «فصل»</strong> (توصیه‌شده — بدون خطا)</span>
+        </label>
+        <button type="button" data-action="start-conv" class="btn-primary" style="width:100%;">⚡ شروع تبدیل و ذخیره خودکار</button>
+      </div>
+
+      <div id="pdfErrCard" class="panel hidden" style="border-color:rgba(239,83,80,0.55);background:rgba(239,83,80,0.08);">
+        <strong style="font-size:13.5px;color:#FF8A80;">متنی از این PDF استخراج نشد</strong>
+        <div id="pdfErrMsg" style="font-size:12px;color:var(--text-muted);line-height:1.8;"></div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" data-action="start-conv" class="btn-primary" style="flex:1;">تلاش مجدد</button>
+          <button type="button" data-action="manual-text" class="btn-secondary">ورود متن دستی</button>
+        </div>
+      </div>
+
+      <div id="pdfProgCard" class="panel hidden">
+        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;">
+          <span id="progStatus">در حال پردازش...</span>
+          <span id="progPct">۰٪</span>
+        </div>
+        <div class="prog-track" style="height:6px;margin:0;"><div id="progBar" class="prog-fill" style="width:0%;"></div></div>
+        <div id="progLive" style="font-size:11.5px;color:var(--text-muted);max-height:90px;overflow-y:auto;line-height:1.7;"></div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" data-action="stop-conv" data-open="false" class="btn-secondary">توقف</button>
+          <button type="button" data-action="stop-conv" data-open="true" class="btn-primary" style="flex:1;">ذخیره همین مقدار و مطالعه</button>
+        </div>
+      </div>
+
+      <div id="convEditorCard" class="panel hidden">
+        <strong style="font-size:13.5px;">بازبینی نهایی و خروجی EPUB 3.0</strong>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input id="edTitle" type="text" class="input-field" placeholder="عنوان کتاب" />
+          <input id="edAuthor" type="text" class="input-field" placeholder="نویسنده" />
+        </div>
+        <textarea id="edText" rows="7" class="input-field" style="line-height:1.8;resize:vertical;"></textarea>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" data-action="ed-epub" class="btn-secondary">دانلود EPUB 3.0</button>
+          <button type="button" data-action="ed-txt" class="btn-secondary">دانلود TXT</button>
+          <button type="button" data-action="save-ed" class="btn-primary" style="flex:1;">ذخیره و شروع مطالعه</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 4: خانه -->
+    <main id="view-home" class="tab-view hidden">
+      <div id="homeContinue"></div>
+      <div class="panel" style="flex-direction:row;align-items:center;justify-content:space-between;">
+        <div>
+          <div style="font-size:13.5px;font-weight:800;">تبدیل سریع PDF به کتاب دیجیتال</div>
+          <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">با موتور هوش مصنوعی فیدی‌پلاس</div>
+        </div>
+        <button type="button" data-action="nav-tab" data-tab="fidiplus" class="btn-primary" style="padding:8px 12px;font-size:12px;">شروع</button>
+      </div>
+      <section>
+        <div class="sec-head"><h2 class="sec-title">پیشنهاد مطالعه</h2></div>
+        <div id="homeGrid" class="books-grid"></div>
+      </section>
+    </main>
+
+    <!-- SUBPAGE (همه کتاب‌ها / قفسه / نشان‌شده‌ها / حذف‌شده‌ها) -->
+    <main id="view-subpage" class="tab-view hidden">
+      <div id="subSearchWrap" class="hidden"><input id="subSearch" type="text" class="input-field" placeholder="جست‌وجو..." /></div>
+      <div id="subBar" class="hidden" style="display:flex;justify-content:space-between;align-items:center;gap:8px;"></div>
+      <div id="subGrid" class="books-grid"></div>
+    </main>
+  </div>
+
+  <!-- ==================== FIXED 4-TAB BOTTOM NAVIGATION ==================== -->
+  <nav id="bottomNav">
+    <button type="button" id="bnav-home" data-action="nav-tab" data-tab="home" class="bnav-btn">
+      <span class="bnav-pill"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg></span>
+      <span>خانه</span>
+    </button>
+    <button type="button" id="bnav-fidiplus" data-action="nav-tab" data-tab="fidiplus" class="bnav-btn">
+      <span class="bnav-pill"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3z"/></svg></span>
+      <span>فیدی‌پلاس</span>
+    </button>
+    <button type="button" id="bnav-categories" data-action="nav-tab" data-tab="categories" class="bnav-btn">
+      <span class="bnav-pill"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="6.5" r="3.5"/><polygon points="6.5,14 10,21 3,21"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+      <span>دسته‌ها</span>
+    </button>
+    <button type="button" id="bnav-library" data-action="nav-tab" data-tab="library" class="bnav-btn active">
+      <span class="bnav-pill"><svg viewBox="0 0 24 24"><path d="M4 19V5h3v14H4zm5 0V7h3v12H9zm5 0V4l4 1v14h-4z"/></svg></span>
+      <span>کتابخانهٔ من</span>
+    </button>
+  </nav>
+
+  <!-- ==================== FULLSCREEN READER ==================== -->
+  <div id="readerView">
+    <!-- 3-Page Zoom-Out Carousel Chrome -->
+    <div id="readerChrome" class="reader-chrome">
+      <header id="readerTopBar">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" data-action="close-reader" class="icon-btn" title="بستن"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+          <button type="button" data-action="open-rsheet" data-sheet="toc" class="icon-btn" title="فهرست و نشانک‌ها"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6"/></svg></button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" data-action="open-rsheet" data-sheet="search" class="icon-btn" title="جست‌وجو"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+          <button type="button" data-action="open-sheet" data-sheet="settingsOverlay" class="icon-btn" title="تنظیمات ظاهر"><svg viewBox="0 0 24 24"><polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <button type="button" data-action="reader-more" class="icon-btn" title="بیشتر"><span style="font-weight:800;letter-spacing:1px;">•••</span></button>
+        </div>
+      </header>
+
+      <div id="hudBookTitle" class="hud-book-title">عنوان کتاب</div>
+
+      <div id="zoomCarouselWrap">
+        <div id="zoomPrevCard" data-action="zoom-step" data-dir="prev" class="zoom-card side">
+          <div id="zoomPrevText" class="zoom-card-text"></div>
+          <div id="zoomPrevFoot" class="zoom-card-foot"></div>
+        </div>
+        <div id="zoomCenterCard" data-action="close-hud" class="zoom-card center">
+          <button type="button" id="zoomBmBtn" data-action="toggle-bm" class="bm-ribbon" title="نشانه‌گذاری این صفحه">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M5 3h14v19l-7-5-7 5V3z"/></svg>
+          </button>
+          <div id="zoomCenterText" class="zoom-card-text"></div>
+          <div id="zoomCenterFoot" class="zoom-card-foot"></div>
+        </div>
+        <div id="zoomNextCard" data-action="zoom-step" data-dir="next" class="zoom-card side">
+          <div id="zoomNextText" class="zoom-card-text"></div>
+          <div id="zoomNextFoot" class="zoom-card-foot"></div>
+        </div>
+      </div>
+
+      <footer id="readerBottomBar">
+        <div id="readerProgText" style="text-align:center;font-size:12.5px;font-weight:700;color:var(--text-muted);">۱ از ۱ صفحه - ۱۰۰٪</div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <button type="button" data-action="open-rsheet" data-sheet="toc" class="icon-btn" style="width:34px;height:34px;" title="فهرست مطالب">
+            <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          </button>
+          <input id="readerSlider" type="range" min="0" max="100" value="0" class="fidibo-range" style="flex:1;" />
+          <button type="button" data-action="open-page-grid" class="icon-btn" style="width:34px;height:34px;" title="نمای شبکه‌ای صفحات">
+            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Clean Fullscreen Reading Stage -->
+    <div id="readerTouchArea">
+      <div id="readerPageCard">
+        <div id="paginatedViewport">
+          <div id="underPageLayer" class="page-layer"><div id="underPageText" class="reader-prose"></div></div>
+          <div id="activePageLayer" class="page-layer"><div id="activePageText" class="reader-prose"></div></div>
+          <canvas id="curlFlapLayer"></canvas>
+        </div>
+        <div id="paginationMeasurer" aria-hidden="true" style="position:fixed;left:-9999px;top:0;visibility:hidden;pointer-events:none;direction:rtl;"></div>
+        <div id="scrollViewport" class="hidden"><div id="scrollContent" class="reader-prose"></div></div>
+        <div id="readerPageFooter">۱</div>
+      </div>
+    </div>
+
+    <div id="longPressRing">
+      <svg width="50" height="50" viewBox="0 0 50 50">
+        <circle cx="25" cy="25" r="20" fill="rgba(34,32,29,0.9)" stroke="rgba(255,255,255,0.2)" stroke-width="3.5" />
+        <circle id="longPressArc" cx="25" cy="25" r="20" fill="none" stroke="#5BA4F5" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66" transform="rotate(-90 25 25)" />
+      </svg>
+    </div>
+
+    <div id="footnotePopup" class="popover" role="dialog"><div id="fnPopoverText" dir="auto"></div></div>
+
+    <div id="highlightBar" class="popover">
+      <button type="button" data-action="apply-hl" data-color="yellow" class="hl-dot" style="background:#F5C842;"></button>
+      <button type="button" data-action="apply-hl" data-color="green" class="hl-dot" style="background:#38B884;"></button>
+      <button type="button" data-action="apply-hl" data-color="blue" class="hl-dot" style="background:#5BA4F5;"></button>
+      <button type="button" data-action="apply-hl" data-color="pink" class="hl-dot" style="background:#E86B8A;"></button>
+      <button type="button" data-action="open-note" style="font-size:12px;font-weight:700;padding:4px 6px;">یادداشت</button>
+      <button type="button" data-action="copy-sel" style="font-size:12px;font-weight:700;padding:4px 6px;">کپی</button>
+      <button type="button" id="rmHlBtn" data-action="rm-hl" class="hidden" style="font-size:12px;font-weight:700;color:#FF8A80;padding:4px 6px;">حذف</button>
+      <button type="button" data-action="exit-sel" style="font-size:14px;color:var(--text-muted);padding:2px 4px;">✕</button>
+    </div>
+  </div>
+
+  <!-- ==================== 2-TAB SETTINGS SHEET ==================== -->
+  <div id="settingsOverlay" class="sheet-overlay" data-action="close-sheet-bg" data-sheet="settingsOverlay">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-tabs">
+        <button type="button" id="stTab-app" data-action="st-tab" data-tab="app" class="sheet-tab-btn active">رنگ و ظاهر متن</button>
+        <button type="button" id="stTab-lay" data-action="st-tab" data-tab="lay" class="sheet-tab-btn">صفحه‌آرایی</button>
+      </div>
+
+      <div id="stBody-app" class="sheet-body">
+        <div class="font-pills-row">
+          <button type="button" id="fn-kahroba" data-action="set-pref" data-k="font" data-v="kahroba" class="font-pill">کهربا</button>
+          <button type="button" id="fn-iranyekan" data-action="set-pref" data-k="font" data-v="iranyekan" class="font-pill">ایران یکان</button>
+          <button type="button" id="fn-farhang" data-action="set-pref" data-k="font" data-v="farhang" class="font-pill active">فرهنگ</button>
+          <button type="button" id="fn-iransans" data-action="set-pref" data-k="font" data-v="iransans" class="font-pill">ایران سنس</button>
+          <button type="button" id="fn-anjoman" data-action="set-pref" data-k="font" data-v="anjoman" class="font-pill">انجمن</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="outlined-pill">
+            <button type="button" data-action="step-pref" data-k="fontPct" data-d="10" style="font-size:20px;font-weight:700;padding:0 6px;">+</button>
+            <span id="lblFontPct" style="font-size:13px;font-weight:700;">٪ ۱۸۰</span>
+            <button type="button" data-action="step-pref" data-k="fontPct" data-d="-10" style="font-size:20px;font-weight:700;padding:0 6px;">−</button>
+          </div>
+          <div class="outlined-pill">
+            <button type="button" data-action="step-pref" data-k="lhPct" data-d="10" style="font-size:13px;font-weight:700;padding:0 4px;">↕+</button>
+            <span id="lblLhPct" style="font-size:13px;font-weight:700;">٪ ۱۱۵</span>
+            <button type="button" data-action="step-pref" data-k="lhPct" data-d="-10" style="font-size:13px;font-weight:700;padding:0 4px;">↕−</button>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="outlined-pill" style="padding:4px 6px;">
+            <button type="button" id="al-justify" data-action="set-pref" data-k="align" data-v="justify" class="pill-icon-btn" title="هم‌تراز">≡</button>
+            <button type="button" id="al-right" data-action="set-pref" data-k="align" data-v="right" class="pill-icon-btn active" title="راست‌چین">⫸</button>
+            <button type="button" id="al-center" data-action="set-pref" data-k="align" data-v="center" class="pill-icon-btn" title="وسط‌چین">≣</button>
+            <button type="button" id="al-left" data-action="set-pref" data-k="align" data-v="left" class="pill-icon-btn" title="چپ‌چین">⫷</button>
+          </div>
+          <div class="outlined-pill" style="padding:4px 6px;">
+            <button type="button" id="mg-wide" data-action="set-pref" data-k="margin" data-v="wide" class="pill-icon-btn" title="حاشیه زیاد">▭</button>
+            <button type="button" id="mg-med" data-action="set-pref" data-k="margin" data-v="med" class="pill-icon-btn active" title="حاشیه متوسط">▯</button>
+            <button type="button" id="mg-narrow" data-action="set-pref" data-k="margin" data-v="narrow" class="pill-icon-btn" title="حاشیه کم">▮</button>
+          </div>
+        </div>
+
+        <div class="theme-grid">
+          <button type="button" id="th-light" data-action="set-pref" data-k="theme" data-v="light" class="theme-swatch" style="background:#FFFFFF;color:#22201D;"></button>
+          <button type="button" id="th-sepia" data-action="set-pref" data-k="theme" data-v="sepia" class="theme-swatch" style="background:#F3EAD8;color:#2C251D;"></button>
+          <button type="button" id="th-charcoal" data-action="set-pref" data-k="theme" data-v="charcoal" class="theme-swatch" style="background:#151515;color:#F3F0EC;"></button>
+          <button type="button" id="th-espresso" data-action="set-pref" data-k="theme" data-v="espresso" class="theme-swatch active" style="background:#22201D;color:#F3F0EC;">✓</button>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-size:20px;">☀</span>
+          <input id="brightSlider" type="range" min="35" max="100" value="100" class="fidibo-range" style="flex:1;" />
+          <span style="font-size:13px;opacity:0.7;">☀</span>
+        </div>
+
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted);cursor:pointer;">
+          <input id="sysBrightChk" type="checkbox" checked />
+          <span>پیروی از نور دستگاه</span>
+        </label>
+      </div>
+
+      <div id="stBody-lay" class="sheet-body hidden">
+        <div class="toggle-row"><span>ورق خوردن با انیمیشن</span><button type="button" id="sw-animation" data-action="toggle-pref" data-k="animation" class="switch on"></button></div>
+        <div class="toggle-row"><span>ورق خوردن عمودی صفحه‌ها</span><button type="button" id="sw-vertical" data-action="toggle-pref" data-k="vertical" class="switch"></button></div>
+        <div class="toggle-row"><span>ورق خوردن با دکمه‌های تنظیم صدا</span><button type="button" id="sw-volKeys" data-action="toggle-pref" data-k="volKeys" class="switch on"></button></div>
+        <div class="toggle-row"><span>ورق خوردن زمان‌بندی‌شده</span><button type="button" id="sw-timedTurn" data-action="toggle-pref" data-k="timedTurn" class="switch"></button></div>
+        <div class="toggle-row" style="border-bottom:none;"><span>هایلایت با قلم</span><button type="button" id="sw-penHl" data-action="toggle-pref" data-k="penHl" class="switch on"></button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOC / BOOKMARKS / HIGHLIGHTS / SEARCH SHEET ==================== -->
+  <div id="rsheetOverlay" class="sheet-overlay" data-action="close-sheet-bg" data-sheet="rsheetOverlay">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div style="padding:6px 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <strong id="rsheetTitle" style="font-size:16.5px;">فهرست مطالب</strong>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" id="tocEditBtn" data-action="toggle-toc-edit" class="btn-secondary hidden" style="padding:6px 10px;font-size:11.5px;">ویرایش</button>
+          <button type="button" id="tocFixBtn" data-action="fix-active-book" class="btn-secondary hidden" style="padding:6px 10px;font-size:11.5px;color:var(--accent-green);">✨ اصلاح فصل‌ها</button>
+          <button type="button" data-action="close-sheet" data-sheet="rsheetOverlay" class="icon-btn" style="width:32px;height:32px;">✕</button>
+        </div>
+      </div>
+      <div id="tocStrictBar" class="hidden" style="padding:0 16px 8px;">
+        <label style="display:flex;align-items:center;justify-content:space-between;background:var(--bg-app);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:12px;cursor:pointer;">
+          <span>فقط سرفصل‌های دارای کلمه «فصل» (توصیه‌شده)</span>
+          <input id="tocStrictChk" type="checkbox" checked />
+        </label>
+      </div>
+      <div id="tocTabsBar" class="hidden" style="padding:0 16px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+        <button type="button" id="rtab-toc" data-action="open-rsheet" data-sheet="toc" class="seg-btn active" style="font-size:12px;">فهرست مطالب</button>
+        <button type="button" id="rtab-bookmarks" data-action="open-rsheet" data-sheet="bookmarks" class="seg-btn" style="font-size:12px;">نشانک‌ها</button>
+        <button type="button" id="rtab-highlights" data-action="open-rsheet" data-sheet="highlights" class="seg-btn" style="font-size:12px;">هایلایت و یادداشت</button>
+      </div>
+      <div id="rsheetBody" class="sheet-body" style="padding-top:4px;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== BOOK ACTION SHEET ==================== -->
+  <div id="actionOverlay" class="sheet-overlay" data-action="close-sheet-bg" data-sheet="actionOverlay" style="z-index:82;">
+    <div class="bottom-sheet" style="padding:0 14px 18px;">
+      <div class="sheet-handle"></div>
+      <div id="actionTitle" style="font-size:13.5px;font-weight:800;color:var(--text-muted);padding:6px 10px 10px;border-bottom:1px solid var(--border);">گزینه‌های کتاب</div>
+      <div id="actionButtons" style="display:flex;flex-direction:column;gap:2px;margin-top:6px;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <div id="shelfModal" class="modal-overlay" data-action="close-modal-bg" data-modal="shelfModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:15px;">ساخت قفسهٔ جدید</strong>
+        <button type="button" data-action="close-modal" data-modal="shelfModal" class="icon-btn" style="width:30px;height:30px;">✕</button>
+      </div>
+      <input id="newShelfName" type="text" class="input-field" placeholder="نام قفسه..." />
+      <div id="shelfChecks" style="max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" data-action="close-modal" data-modal="shelfModal" class="btn-secondary">انصراف</button>
+        <button type="button" data-action="save-shelf" class="btn-primary">ذخیره قفسه</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="addToShelfModal" class="modal-overlay" data-action="close-modal-bg" data-modal="addToShelfModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="addToShelfTitle" style="font-size:15px;">افزودن به قفسه</strong>
+        <button type="button" data-action="close-modal" data-modal="addToShelfModal" class="icon-btn" style="width:30px;height:30px;">✕</button>
+      </div>
+      <div id="addToShelfList" style="display:flex;flex-direction:column;gap:8px;max-height:55dvh;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <div id="profileModal" class="modal-overlay" data-action="close-modal-bg" data-modal="profileModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:15px;">پروفایل و ذخیره‌سازی</strong>
+        <button type="button" data-action="close-modal" data-modal="profileModal" class="icon-btn" style="width:30px;height:30px;">✕</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="owner-avatar" style="width:36px;height:36px;font-size:16px;">Y</span>
+        <div>
+          <div style="font-size:14px;font-weight:800;">Yosef MZ</div>
+          <div id="profileSyncDesc" style="font-size:11.5px;color:var(--accent-green);">ذخیره دائمی روی دستگاه فعال است</div>
+        </div>
+      </div>
+      <input type="file" id="backupInput" accept=".json" class="hidden" />
+      <button type="button" data-action="export-backup" class="btn-secondary" style="width:100%;">⬇ خروجی پشتیبان کامل کتابخانه (.json)</button>
+      <button type="button" data-action="import-backup" class="btn-secondary" style="width:100%;">⬆ بازیابی کتابخانه از فایل (.json)</button>
+      <button type="button" data-action="close-modal" data-modal="profileModal" class="btn-primary" style="width:100%;">بستن</button>
+    </div>
+  </div>
+
+  <div id="noteModal" class="modal-overlay" data-action="close-modal-bg" data-modal="noteModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:15px;">افزودن یادداشت</strong>
+        <button type="button" data-action="close-modal" data-modal="noteModal" class="icon-btn" style="width:30px;height:30px;">✕</button>
+      </div>
+      <div id="notePreview" style="font-size:12px;color:var(--text-muted);border-right:3px solid var(--accent-blue);padding-right:10px;line-height:1.6;"></div>
+      <textarea id="noteInput" rows="3" class="input-field" placeholder="یادداشت خود را بنویسید..."></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" data-action="close-modal" data-modal="noteModal" class="btn-secondary">انصراف</button>
+        <button type="button" data-action="save-note" class="btn-primary">ذخیره</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pageGridModal" class="modal-overlay" data-action="close-modal-bg" data-modal="pageGridModal">
+    <div class="modal-box" style="max-width:440px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:15px;">نمای شبکه‌ای صفحات</strong>
+        <button type="button" data-action="close-modal" data-modal="pageGridModal" class="icon-btn" style="width:30px;height:30px;">✕</button>
+      </div>
+      <div id="pageGridContent" class="page-grid-overview"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT 1: SYNCHRONOUS BULLETPROOF ENGINE ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. BIND GLOBAL CLICK DISPATCHER FIRST SO TOUCH/CLICKS ALWAYS WORK
+      document.addEventListener('click', function (e) {
+        try { handleGlobalClick(e); } catch (err) { console.error('Click error:', err); }
+      });
+
+      var FA = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      function toFa(v) { return String(v).replace(/\d/g, function (d) { return FA[Number(d)]; }); }
+      function $(id) { return document.getElementById(id); }
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function toast(msg, type) {
+        var box = $('toastBox');
+        if (!box) return;
+        var el = document.createElement('div');
+        el.className = 'toast-item';
+        var col = type === 'error' ? '#EF5350' : (type === 'warning' ? '#F5B841' : '#38B884');
+        el.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:' + col + ';flex-shrink:0;"></span><span>' + esc(msg) + '</span>';
+        box.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2500);
+      }
+
+      function copyText(txt, msg) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.focus(); ta.select();
+          document.execCommand('copy'); document.body.removeChild(ta);
+          toast(msg || 'کپی شد.');
+        } catch (e) {}
+      }
+
+      // -------------------- PRELOADED SAMPLE BOOKS & SHELVES --------------------
+      function getSampleBooks() {
+        return [
+          {
+            id: 'book-artemis-5',
+            title: 'آرتمیس فاول و مهاجران گمشده',
+            author: 'اوئن کالفر',
+            category: 'فانتزی',
+            coverBg: 'linear-gradient(155deg, #B91C1C 0%, #7F1D1D 55%, #2A0808 100%)',
+            coverImage: '',
+            createdAt: Date.now() - 3600000,
+            lastOpenedAt: Date.now() - 600000,
+            progress: 3,
+            currentPage: 0,
+            finished: false,
+            trashed: false,
+            bookmarks: [],
+            highlights: [],
+            chapters: [
+              {
+                id: 'ch-1',
+                title: 'فصل اول: پرشی به گذشته',
+                paragraphs: [
+                  'اسپانیا - بارسلون',
+                  'شاد، واژه‌ای نیست که معمولاً برای توصیف حال محافظ شخصی آرتمیس فاول[[FN:1|Artemis Fowl]] استفاده شود. خوشحال و راضی هم واژه‌هایی نیستند که بشود برای آرتمیس یا کسانی که در اطرافش هستند به کار برد. باتلر فقط برای این یکی از خطرناک‌ترین مردان روی زمین نشده که با هرکسی که اتفاقی از کنارش می‌گذرد گپ بزند، مگر اینکه به خاطر راه‌های خروجی محل یا سلاح‌های مخفی آنجا سر صحبت را باز کند.',
+                  'در آن بعدازظهر خاص، آرتمیس و باتلر اسپانیا بودند و محافظ اروپایی - آسیایی از مواقع عادی هم کم‌حرف‌تر و دمغ‌تر بود. این کتاب در سال ۱۹۹۹ نامزد جایزه‌ی بیستر شد و توانست به فهرست افتخار[[FN:2|Honour List IBBY]] راه یابد.'
+                ]
+              },
+              {
+                id: 'ch-2',
+                title: 'فصل دوم: دودادی',
+                paragraphs: [
+                  'در عمق زیرزمین‌های پنهان، صدای همهمه‌ی دستگاه‌های قدیمی با نور آبی مانیتورها در هم آمیخته بود. فولی عینک خود را کمی بالاتر زد و به نمودارهای انرژی روی صفحه خیره شد.',
+                  '«این غیرممکن است!» زیر لب زمزمه کرد و با سرعت روی صفحه‌کلید تایپ کرد. «یک ناهنجاری زمانی دقیقاً در مرکز شهر ثبت شده است.»'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'book-hp-1',
+            title: 'هری پاتر و سنگ جادو',
+            author: 'جی. کی. رولینگ',
+            category: 'فانتزی',
+            coverBg: 'linear-gradient(155deg, #2B4C7E 0%, #1B2A4A 55%, #0B132B 100%)',
+            coverImage: '',
+            createdAt: Date.now() - 7200000,
+            lastOpenedAt: Date.now() - 3600000,
+            progress: 12,
+            currentPage: 0,
+            finished: false,
+            trashed: false,
+            bookmarks: [{ page: 0 }],
+            highlights: [],
+            chapters: [
+              {
+                id: 'ch-1',
+                title: 'فصل اول: پسری که زنده ماند',
+                paragraphs: [
+                  'آقا و خانم دورسلی[[FN:1|Dursley]] ساکن خانه‌ی شماره‌ی چهار خیابان پریوت درایو[[FN:2|Privet Drive]] بودند و با افتخار می‌گفتند که شکر خدا کاملاً عادی هستند.',
+                  'آقای دورسلی مدیر شرکتی به نام گرونینگز[[FN:3|Grunnings]] بود که مته تولید می‌کرد. مردی درشت‌هیکل و تنومند بود که تقریباً هیچ گردنی نداشت، اما سبیل بسیار پرپشتی داشت.',
+                  'روز سه‌شنبه که داستان ما آغاز می‌شود، آسمان ابری و خاکستری بود و هیچ نشانه‌ای در آن دیده نمی‌شد که قرار است به‌زودی اتفاقات شگفت‌انگیزی در این خیابان آرام رخ دهد.'
+                ]
+              },
+              {
+                id: 'ch-2',
+                title: 'فصل دوم: ناپدید شدن محفظه‌ی شیشه‌ای',
+                paragraphs: [
+                  'تقریباً ده سال از آن صبحی می‌گذشت که دورسلی‌ها با دیدن برادرزاده‌شان روی پله‌ی در خانه از خواب بیدار شدند، اما خیابان پریوت درایو تقریباً هیچ تغییری نکرده بود.'
+                ]
+              }
+            ]
+          }
+        ];
+      }
+
+      function getSampleShelves() {
+        return [
+          { id: 'sh-artemis', name: 'آرتمیس فاول جلد پنج تا هشت', owner: 'Yosef MZ', avatar: 'Y', bookIds: ['book-artemis-5'] },
+          { id: 'sh-hp', name: 'هری پاتر', owner: 'Yosef MZ', avatar: 'Y', bookIds: ['book-hp-1'] }
+        ];
+      }
+
+      // -------------------- APPLICATION STATE --------------------
+      var state = {
+        books: getSampleBooks(),
+        shelves: getSampleShelves(),
+        deletedIds: [],
+        activeTab: 'library',
+        activeSeg: 'books',
+        activeCat: 'همه',
+        subpage: null,
+        prefs: {
+          font: 'farhang',
+          fontPct: 180,
+          lhPct: 115,
+          align: 'right',
+          margin: 'med',
+          theme: 'espresso',
+          brightness: 100,
+          sysBright: true,
+          animation: true,
+          vertical: false,
+          volKeys: true,
+          timedTurn: false,
+          penHl: true,
+          strictFaslOnly: true
+        }
+      };
+
+      // Runtime state for reader, gestures, pagination & PDF converter
+      var activeBook = null, pages = [], curPage = 0, chStartPages = [];
+      var isHudOpen = false, isAnimating = false, curlRaf = null, curlDir = null, curlX = 0, curlY = 0, curlCornerY = 0;
+      var isSelMode = false, selWords = [], selA = 0, selB = 0, selText = '', matchHlId = null;
+      var holdTimer = null, holdRaf = null, holdStart = 0, holdWord = null;
+      var timedInterval = null, isTocEdit = false, repagTimer = null;
+      var pdfDoc = null, convBook = null, convCover = '', convStopped = false, convOpenOnStop = true, convPagesMap = {};
+      var measureCanvas = document.createElement('canvas');
+      var measureCtx = measureCanvas.getContext('2d');
+
+      // -------------------- PERSISTENCE (INDEXEDDB V2 + LOCALSTORAGE FALLBACK + OPTIONAL CLOUD SYNC) --------------------
+      var DB_NAME = 'FidiboPlusTurboV9DB', dbInst = null, saveDebounce = null, cloudDebounce = null;
+
+      function openDB() {
+        return new Promise(function (resolve) {
+          if (dbInst) return resolve(dbInst);
+          try {
+            var settled = false;
+            var done = function (val) { if (!settled) { settled = true; resolve(val); } };
+            var req = indexedDB.open(DB_NAME, 2);
+            req.onupgradeneeded = function (e) {
+              var db = e.target.result;
+              if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv', { keyPath: 'k' });
+              if (!db.objectStoreNames.contains('books')) db.createObjectStore('books', { keyPath: 'id' });
+            };
+            req.onsuccess = function (e) { dbInst = e.target.result; done(dbInst); };
+            req.onerror = function () { done(null); };
+            req.onblocked = function () { done(null); };
+            setTimeout(function () { done(null); }, 2500);
+          } catch (e) { resolve(null); }
+        });
+      }
+
+      function saveBooksLocalFallback() {
+        try {
+          var compact = state.books.map(function (b) {
+            var clone = Object.assign({}, b);
+            delete clone.rawPages;
+            return clone;
+          });
+          localStorage.setItem('fidibo_v9_books_fb', JSON.stringify(compact));
+        } catch (e) {}
+      }
+
+      function loadBooksLocalFallback() {
+        try {
+          var raw = localStorage.getItem('fidibo_v9_books_fb');
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length ? parsed : null;
+        } catch (e) { return null; }
+      }
+
+      function saveBookRecord(book) {
+        if (!book || !book.id) return;
+        saveBooksLocalFallback();
+        openDB().then(function (db) {
+          if (!db) return;
+          try { db.transaction('books', 'readwrite').objectStore('books').put(book); } catch (e) {}
+        });
+      }
+
+      function deleteBookRecord(bookId) {
+        if (!bookId) return;
+        if (state.deletedIds.indexOf(bookId) < 0) state.deletedIds.push(bookId);
+        saveBooksLocalFallback();
+        openDB().then(function (db) {
+          if (!db) return;
+          try { db.transaction('books', 'readwrite').objectStore('books').delete(bookId); } catch (e) {}
+        });
+        if (window.CloudSync && typeof window.CloudSync.deleteBook === 'function') {
+          window.CloudSync.deleteBook(bookId);
+        }
+      }
+
+      function saveMetaOnly() {
+        var meta = { shelves: state.shelves, prefs: state.prefs, deletedIds: state.deletedIds, updatedAt: Date.now() };
+        try { localStorage.setItem('fidibo_v9_meta', JSON.stringify(meta)); } catch (e) {}
+        openDB().then(function (db) {
+          if (!db) return;
+          try { db.transaction('kv', 'readwrite').objectStore('kv').put({ k: 'meta', v: meta }); } catch (e) {}
+        });
+      }
+
+      function saveAllState(immediate, changedBook) {
+        var runLocal = function () {
+          saveMetaOnly();
+          saveBooksLocalFallback();
+          if (changedBook) {
+            saveBookRecord(changedBook);
+          } else {
+            openDB().then(function (db) {
+              if (!db) return;
+              try {
+                var tx = db.transaction('books', 'readwrite');
+                var store = tx.objectStore('books');
+                state.books.forEach(function (b) { store.put(b); });
+              } catch (e) {}
+            });
+          }
+        };
+
+        var runCloud = function () {
+          if (!window.CloudSync) return;
+          var metaSnap = { shelves: state.shelves, prefs: state.prefs, deletedIds: state.deletedIds, updatedAt: Date.now() };
+          if (changedBook && typeof window.CloudSync.syncBook === 'function') {
+            window.CloudSync.syncBook(changedBook);
+            if (typeof window.CloudSync.syncMeta === 'function') window.CloudSync.syncMeta(metaSnap);
+          } else if (typeof window.CloudSync.syncAll === 'function') {
+            window.CloudSync.syncAll(state.books, metaSnap);
+          }
+        };
+
+        if (immediate) {
+          if (saveDebounce) clearTimeout(saveDebounce);
+          runLocal();
+          runCloud();
+        } else {
+          if (saveDebounce) clearTimeout(saveDebounce);
+          saveDebounce = setTimeout(runLocal, 400);
+          if (cloudDebounce) clearTimeout(cloudDebounce);
+          cloudDebounce = setTimeout(runCloud, 1800);
+        }
+      }
+
+      function mergeBooksSafe(localBooks, incomingBooks) {
+        var delMap = {};
+        (state.deletedIds || []).forEach(function (id) { delMap[id] = true; });
+        var map = {};
+        (localBooks || []).forEach(function (b) { if (b && b.id && !delMap[b.id]) map[b.id] = b; });
+        (incomingBooks || []).forEach(function (inc) {
+          if (!inc || !inc.id || delMap[inc.id]) return;
+          var loc = map[inc.id];
+          if (!loc) {
+            map[inc.id] = inc;
+          } else {
+            var locTs = Math.max(loc.updatedAt || 0, loc.lastOpenedAt || 0, loc.createdAt || 0);
+            var incTs = Math.max(inc.updatedAt || 0, inc.lastOpenedAt || 0, inc.createdAt || 0);
+            var locCh = (loc.chapters || []).length, incCh = (inc.chapters || []).length;
+            if (incTs > locTs || (!locCh && incCh)) {
+              map[inc.id] = Object.assign({}, loc, inc, { rawPages: loc.rawPages || inc.rawPages });
+            }
+          }
+        });
+        return Object.keys(map).map(function (k) { return map[k]; })
+          .sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+      }
+
+      window.FidiboApp = {
+        getStateSnapshot: function () {
+          return {
+            books: state.books,
+            meta: { shelves: state.shelves, prefs: state.prefs, deletedIds: state.deletedIds, updatedAt: Date.now() }
+          };
+        },
+        onCloudLoaded: function (data) {
+          if (!data) return;
+          if (Array.isArray(data.deletedIds)) {
+            data.deletedIds.forEach(function (id) { if (state.deletedIds.indexOf(id) < 0) state.deletedIds.push(id); });
+          }
+          var cloudIds = {};
+          if (Array.isArray(data.books) && data.books.length) {
+            data.books.forEach(function (b) { if (b && b.id) cloudIds[b.id] = true; });
+            state.books = mergeBooksSafe(state.books, data.books);
+          }
+          if (Array.isArray(data.shelves) && data.shelves.length) {
+            var shIds = {};
+            state.shelves.forEach(function (s) { shIds[s.id] = true; });
+            data.shelves.forEach(function (s) { if (s && s.id && !shIds[s.id]) state.shelves.push(s); });
+          }
+          if (data.prefs) state.prefs = Object.assign({}, state.prefs, data.prefs);
+          saveMetaOnly();
+          saveBooksLocalFallback();
+          openDB().then(function (db) {
+            if (!db) return;
+            try {
+              var tx = db.transaction('books', 'readwrite');
+              var store = tx.objectStore('books');
+              state.books.forEach(function (b) { store.put(b); });
+            } catch (e) {}
+          });
+          if (window.CloudSync && typeof window.CloudSync.syncBook === 'function') {
+            state.books.forEach(function (b) {
+              if (b && b.id && !cloudIds[b.id] && b.id.indexOf('book-artemis') !== 0 && b.id.indexOf('book-hp') !== 0) {
+                window.CloudSync.syncBook(b);
+              }
+            });
+          }
+          syncSettingsUI();
+          renderCurrentView();
+        },
+        setSyncStatus: function (isSynced, label) {
+          var desc = $('profileSyncDesc');
+          if (desc) desc.textContent = label || (isSynced ? 'ذخیره ابری فعال است' : 'ذخیره دائمی روی دستگاه فعال است');
+        }
+      };
+
+      // -------------------- PURE-JS ZIP & EPUB 3.0 EXPORTER --------------------
+      var crcTable = (function () {
+        var t = new Uint32Array(256);
+        for (var n = 0; n < 256; n++) {
+          var c = n;
+          for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+          t[n] = c >>> 0;
+        }
+        return t;
+      })();
+
+      function crc32(bytes) {
+        var c = 0xFFFFFFFF;
+        for (var i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+        return (c ^ 0xFFFFFFFF) >>> 0;
+      }
+
+      function makeZip(entries) {
+        var enc = new TextEncoder(), locals = [], centrals = [], off = 0;
+        entries.forEach(function (ent) {
+          var nb = enc.encode(ent.name);
+          var db = typeof ent.data === 'string' ? enc.encode(ent.data) : ent.data;
+          var cr = crc32(db);
+          var lh = new Uint8Array(30 + nb.length), lv = new DataView(lh.buffer);
+          lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true);
+          lv.setUint32(14, cr, true); lv.setUint32(18, db.length, true); lv.setUint32(22, db.length, true);
+          lv.setUint16(26, nb.length, true); lh.set(nb, 30);
+          locals.push(lh, db);
+
+          var ch = new Uint8Array(46 + nb.length), cv = new DataView(ch.buffer);
+          cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+          cv.setUint32(16, cr, true); cv.setUint32(20, db.length, true); cv.setUint32(24, db.length, true);
+          cv.setUint16(28, nb.length, true); cv.setUint32(42, off, true); ch.set(nb, 46);
+          centrals.push(ch);
+          off += lh.length + db.length;
+        });
+        var cSize = centrals.reduce(function (a, b) { return a + b.length; }, 0);
+        var eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, entries.length, true); ev.setUint16(10, entries.length, true);
+        ev.setUint32(12, cSize, true); ev.setUint32(16, off, true);
+        return new Blob(locals.concat(centrals, [eocd]), { type: 'application/epub+zip' });
+      }
+
+      function exportEpub(book) {
+        if (!book) return;
+        var files = [
+          { name: 'mimetype', data: 'application/epub+zip' },
+          { name: 'META-INF/container.xml', data: '<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>' },
+          { name: 'OEBPS/style.css', data: 'body{direction:rtl;font-family:Tahoma,sans-serif;line-height:1.9;padding:5%;}h2{font-weight:800;}p{text-align:right;margin-bottom:0.8em;}' }
+        ];
+        var mf = '<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="css" href="style.css" media-type="text/css"/>';
+        var sp = '', nav = '';
+        (book.chapters || []).forEach(function (ch, idx) {
+          var fn = 'ch' + (idx + 1) + '.xhtml';
+          mf += '<item id="c' + idx + '" href="' + fn + '" media-type="application/xhtml+xml"/>';
+          sp += '<itemref idref="c' + idx + '"/>';
+          nav += '<li><a href="' + fn + '">' + esc(stripFootnotes(ch.title)) + '</a></li>';
+          var body = '<h2>' + esc(stripFootnotes(ch.title)) + '</h2>' + (ch.paragraphs || []).map(function (p) { return '<p>' + esc(stripFootnotes(p)) + '</p>'; }).join('');
+          files.push({ name: 'OEBPS/' + fn, data: '<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml" dir="rtl" lang="fa"><head><title>' + esc(stripFootnotes(ch.title)) + '</title><link rel="stylesheet" href="style.css"/></head><body>' + body + '</body></html>' });
+        });
+        files.push({ name: 'OEBPS/nav.xhtml', data: '<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" dir="rtl" lang="fa"><head><title>فهرست</title></head><body><nav epub:type="toc"><h1>فهرست مطالب</h1><ol>' + nav + '</ol></nav></body></html>' });
+        files.push({ name: 'OEBPS/content.opf', data: '<?xml version="1.0" encoding="utf-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="uid">' + esc(book.id) + '</dc:identifier><dc:title>' + esc(book.title) + '</dc:title><dc:creator>' + esc(book.author || 'نویسنده') + '</dc:creator><dc:language>fa</dc:language></metadata><manifest>' + mf + '</manifest><spine page-progression-direction="rtl">' + sp + '</spine></package>' });
+        var url = URL.createObjectURL(makeZip(files)), a = document.createElement('a');
+        a.href = url; a.download = (book.title || 'book') + '.epub'; a.click(); URL.revokeObjectURL(url);
+        toast('فایل EPUB 3.0 دانلود شد.');
+      }
+
+      function exportTxt(book) {
+        if (!book) return;
+        var txt = (book.chapters || []).map(function (c) {
+          return stripFootnotes(c.title) + '\n\n' + (c.paragraphs || []).map(stripFootnotes).join('\n\n');
+        }).join('\n\n---\n\n');
+        var url = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' })), a = document.createElement('a');
+        a.href = url; a.download = (book.title || 'book') + '.txt'; a.click(); URL.revokeObjectURL(url);
+        toast('فایل TXT دانلود شد.');
+      }
+
+      // -------------------- ULTRA-STRICT CHAPTER & FOOTNOTE ENGINE --------------------
+      function cleanStr(s) {
+        return String(s || '')
+          .replace(/\u0643/g, '\u06A9')
+          .replace(/\u064A/g, '\u06CC')
+          .replace(/[ \t\u00A0]+/g, ' ')
+          .trim();
+      }
+
+      function toEnDigits(s) {
+        return String(s || '')
+          .replace(/[۰-۹]/g, function (d) { return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); })
+          .replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); });
+      }
+
+      var FN_ANY_RE = /\[\[\s*FN\s*:\s*([0-9۰-۹]*)\s*\|?\s*([^\]]+?)\s*\]\]|\[\s*fn\s*:\s*([0-9۰-۹]*)\s*\|\s*([^\]]+?)\s*(?:\]|$)/gi;
+
+      function stripFootnotes(s) {
+        return cleanStr(String(s || '')
+          .replace(/\[\[\s*CHAPTER\s*:\s*([^\]]+?)\s*\]\]/gi, '$1')
+          .replace(FN_ANY_RE, ' '));
+      }
+
+      function parseFootnotesInText(txt, forMeasure, charCols, wiRef) {
+        var out = '', last = 0, m, seq = 1;
+        var re = new RegExp(FN_ANY_RE.source, 'gi');
+        function renderSeg(seg, off) {
+          if (forMeasure) return esc(seg);
+          return seg.replace(/(\S+)/g, function (w, _, idx) {
+            var col = (charCols && charCols[off + idx]) || '';
+            return '<span class="w' + (col ? ' w-hl-' + col : '') + '" data-wi="' + (wiRef.v++) + '">' + esc(w) + '</span>';
+          });
+        }
+        while ((m = re.exec(txt)) !== null) {
+          if (m.index > last) out += renderSeg(txt.slice(last, m.index), last);
+          var fnNum = (m[1] && m[1].trim()) || (m[3] && m[3].trim()) || String(seq);
+          var fnText = cleanStr(m[2] || m[4] || '');
+          seq++;
+          if (fnText) {
+            if (forMeasure) out += '<span class="fn-badge">[' + toFa(fnNum) + ']</span>';
+            else out += '<button type="button" class="fn-badge" data-action="show-footnote" data-fn="' + esc(fnText) + '">[' + toFa(fnNum) + ']</button>';
+          }
+          last = m.index + m[0].length;
+        }
+        if (last < txt.length) out += renderSeg(txt.slice(last), last);
+        return out;
+      }
+
+      function isCorruptedPersian(txt) {
+        var s = cleanStr(txt);
+        if (s.length < 20) return true;
+        var repl = (s.match(/[\uFFFD\uFE70-\uFEFF]/g) || []).length;
+        if ((repl / s.length) > 0.12) return true;
+        var fa = (s.match(/[\u0600-\u06FF]/g) || []).length;
+        var lat = (s.match(/[a-zA-Z]/g) || []).length;
+        if (lat >= 20 && (lat / s.length) > 0.45 && fa < 10) return false;
+        return (fa / s.length) < 0.35;
+      }
+
+      var PERSIAN_ORD_MAP = {
+        'اول': 1, 'یکم': 1, 'یک': 1, 'نخست': 1, 'دوم': 2, 'دو': 2, 'سوم': 3, 'سه': 3,
+        'چهارم': 4, 'چهار': 4, 'پنجم': 5, 'پنج': 5, 'ششم': 6, 'شش': 6, 'هفتم': 7, 'هفت': 7,
+        'هشتم': 8, 'هشت': 8, 'نهم': 9, 'نه': 9, 'دهم': 10, 'ده': 10, 'یازدهم': 11,
+        'دوازدهم': 12, 'سیزدهم': 13, 'چهاردهم': 14, 'پانزدهم': 15, 'شانزدهم': 16,
+        'هفدهم': 17, 'هجدهم': 18, 'نوزدهم': 19, 'بیستم': 20, 'سیام': 30, 'سی‌ام': 30,
+        'چهلم': 40, 'پنجاهم': 50
+      };
+
+      function extractChapterNum(token) {
+        var t = toEnDigits(cleanStr(token)).replace(/\u200c/g, '').replace(/\s+/g, ' ');
+        if (/^\d+$/.test(t)) return Number(t);
+        if (PERSIAN_ORD_MAP[t]) return PERSIAN_ORD_MAP[t];
+        var m20 = t.match(/^بیست\s*و\s*(\S+)$/);
+        if (m20 && PERSIAN_ORD_MAP[m20[1]]) return 20 + PERSIAN_ORD_MAP[m20[1]];
+        var m30 = t.match(/^سی\s*و\s*(\S+)$/);
+        if (m30 && PERSIAN_ORD_MAP[m30[1]]) return 30 + PERSIAN_ORD_MAP[m30[1]];
+        return t;
+      }
+
+      var STRICT_FASL_RE = /^فصل\s+([0-9]+|اول|یکم|یک|نخست|دوم|دو|سوم|سه|چهارم|چهار|پنجم|پنج|ششم|شش|هفتم|هفت|هشتم|هشت|نهم|نه|دهم|ده|یازدهم|دوازدهم|سیزدهم|چهاردهم|پانزدهم|شانزدهم|هفدهم|هجدهم|نوزدهم|بیستم|بیست\s*و\s*(?:یکم|یک|دوم|دو|سوم|سه|چهارم|چهار|پنجم|پنج|ششم|شش|هفتم|هفت|هشتم|هشت|نهم|نه)|سی‌ام|سی\s*ام|سی\s*و\s*\S+|چهلم|پنجاهم|آغازین|آخر|پایانی)(?:\s*[:\-–—*•.،]\s*|\s+|$)(.*)$/;
+      var SEASONAL_FASL_RE = /^فصل\s+(?:بهار|تابستان|پاییز|زمستان|امتحانات|جدید\s+زندگی|سرما|گرما|باران|برداشت|کاشت|شکار)/;
+
+      function parseStrictFaslHeading(rawLine) {
+        var s = stripFootnotes(rawLine)
+          .replace(/^[*•♦ـ\-—:«»\[\]~#\s]+/, '')
+          .replace(/[*•♦ـ\-—:«»\[\]~\s]+$/, '');
+        if (!s || s.length > 95) return null;
+        var words = s.split(/\s+/);
+        if (/[.؟!]$/.test(s) && words.length > 12) return null;
+        if (SEASONAL_FASL_RE.test(s)) return null;
+
+        var norm = toEnDigits(s);
+        var m = norm.match(STRICT_FASL_RE);
+        if (!m) return null;
+
+        var numToken = m[1].trim();
+        var rest = cleanStr(m[2] || '').replace(/^[*•♦\-–—:،.\s]+/, '').replace(/\s*[*•♦]\s*/g, ' - ').trim();
+        var chNum = extractChapterNum(numToken);
+        var title = rest ? ('فصل ' + toFa(numToken) + ': ' + rest) : ('فصل ' + toFa(numToken));
+        return { chapterNum: chNum, title: title, hasSubtitle: !!rest };
+      }
+
+      function isMetaOrEmpty(t) {
+        var s = stripFootnotes(t);
+        if (!s || /\[\[(?:EMPTY_PAGE|SKIP_META|SKIP_META_PAGE|SKIP_PAGE)\]\]/i.test(s)) return true;
+        if (/(فاقد\s*متن|صفحه\s*خالی|هیچ\s*متنی\s*ندارد)/i.test(s) && s.length < 300) return true;
+        var metaHits = (s.match(/(شابک|فهرستنویسی|فیپا|تیراژ|لیتوگرافی|نظارت\s*چاپ|نوبت\s*چاپ|چاپخانه|تومان|حق\s*چاپ|پخش\s*:|ناشر\s*:)/gi) || []).length;
+        if (metaHits >= 2 && s.length < 850) return true;
+        var lines = s.split('\n').map(cleanStr).filter(Boolean);
+        var faslCount = 0, dottedCount = 0;
+        lines.forEach(function (ln) {
+          if (parseStrictFaslHeading(ln)) faslCount++;
+          if (/\.{3,}\s*[0-9۰-۹]+$/.test(ln) || (/\s+[0-9۰-۹]{1,4}$/.test(ln) && ln.length < 55)) dottedCount++;
+        });
+        if (faslCount >= 3 || dottedCount >= 4) return true;
+        return s.replace(/[^a-zA-Z\u0600-\u06FF]/g, '').length < 4;
+      }
+
+      function isColophonLine(ln) {
+        var s = stripFootnotes(ln);
+        if (!s) return true;
+        if (/^(?:بخش\s*آغازین(?:\s*کتاب)?|فهرست\s*مطالب|شناسنامه)$/i.test(s)) return true;
+        return /(نظارت\s*چاپ|تیراژ\s*:|لیتوگرافی|شابک|فیپا|تومان|نوشته\s*:|ترجمه\s*:|چاپ\s*:|انتشارات\s*:)/i.test(s) && s.length < 140;
+      }
+
+      function isShortSubtitle(ln) {
+        var s = stripFootnotes(ln);
+        if (!s || s.length < 2 || s.length > 65) return false;
+        if (/[.؟!،]$/.test(s) || /^[«"\-–—]/.test(s)) return false;
+        if (parseStrictFaslHeading(s)) return false;
+        return true;
+      }
+
+      function parseStrictChapters(rawPages, options) {
+        var strictFasl = !options || options.strictFaslOnly !== false;
+        var fallbackTitle = cleanStr((options && options.bookTitle) || '') || 'متن کتاب';
+        var pageArr = Array.isArray(rawPages) ? rawPages : [String(rawPages || '')];
+
+        var edgeFreq = {};
+        var cleanPages = pageArr.filter(function (p) { return !isMetaOrEmpty(p); });
+        if (!cleanPages.length) {
+          cleanPages = pageArr.filter(function (p) {
+            return stripFootnotes(p).replace(/[^a-zA-Z\u0600-\u06FF]/g, '').length >= 4;
+          });
+        }
+
+        cleanPages.forEach(function (pg) {
+          var lns = pg.split('\n').map(cleanStr).filter(Boolean);
+          if (lns.length > 1) {
+            var top = stripFootnotes(lns[0]);
+            var bot = stripFootnotes(lns[lns.length - 1]);
+            if (top.length > 1 && top.length < 75) edgeFreq[top] = (edgeFreq[top] || 0) + 1;
+            if (bot.length > 1 && bot.length < 75) edgeFreq[bot] = (edgeFreq[bot] || 0) + 1;
+          }
+        });
+
+        var allLines = [];
+        cleanPages.forEach(function (pg) {
+          var lns = pg.split('\n').map(cleanStr).filter(function (ln) {
+            return ln && !/^[\-–—•*0-9۰-۹\s]+$/.test(ln);
+          });
+          if (lns.length > 1 && edgeFreq[stripFootnotes(lns[0])] >= 3) lns.shift();
+          if (lns.length > 1 && edgeFreq[stripFootnotes(lns[lns.length - 1])] >= 3) lns.pop();
+          lns.forEach(function (ln) { allLines.push(ln); });
+        });
+
+        var leadingColophon = 0;
+        while (leadingColophon < allLines.length && isColophonLine(allLines[leadingColophon])) leadingColophon++;
+        if (leadingColophon < allLines.length) allLines = allLines.slice(leadingColophon);
+
+        if (!allLines.length) return [];
+
+        var chapters = [], seenKeys = {}, seenTitles = {}, cur = null;
+
+        for (var i = 0; i < allLines.length; i++) {
+          var ln = allLines[i];
+          var parsed = parseStrictFaslHeading(ln);
+
+          if (!parsed && !strictFasl) {
+            var explicit = ln.match(/^\[\[CHAPTER:\s*(.+?)\]\]$/i) || ln.match(/^##\s*(.+)$/);
+            if (explicit) {
+              var exTitle = stripFootnotes(explicit[1]);
+              if (exTitle && exTitle.length <= 85) {
+                parsed = { chapterNum: 'ex_' + exTitle, title: exTitle, hasSubtitle: true };
+              }
+            }
+          }
+
+          if (parsed) {
+            var numKey = String(parsed.chapterNum);
+            var titleKey = cleanStr(parsed.title).replace(/\s+/g, '');
+            if (seenKeys[numKey] || seenTitles[titleKey]) continue;
+
+            var finalTitle = parsed.title;
+            if (!parsed.hasSubtitle && i + 1 < allLines.length && isShortSubtitle(allLines[i + 1])) {
+              finalTitle = parsed.title + ': ' + stripFootnotes(allLines[i + 1]);
+              i++;
+            }
+            seenKeys[numKey] = true;
+            seenTitles[cleanStr(finalTitle).replace(/\s+/g, '')] = true;
+            cur = { id: 'ch-' + (chapters.length + 1), title: finalTitle, paragraphs: [] };
+            chapters.push(cur);
+            continue;
+          }
+
+          var bodyLine = ln.replace(/^\[\[CHAPTER:\s*(.+?)\]\]$/i, '$1');
+          if (!cur) {
+            cur = { id: 'ch-1', title: fallbackTitle, paragraphs: [] };
+            chapters.push(cur);
+          }
+          if (cur.paragraphs.length > 0) {
+            var prevP = cur.paragraphs[cur.paragraphs.length - 1];
+            var prevEnds = /[.؟!…:«»"']$/.test(prevP);
+            var curStartsDialog = /^[\-–—«"]/.test(bodyLine);
+            if (!prevEnds && !curStartsDialog && prevP.length < 480) {
+              cur.paragraphs[cur.paragraphs.length - 1] = prevP + ' ' + bodyLine;
+              continue;
+            }
+          }
+          cur.paragraphs.push(bodyLine);
+        }
+
+        return chapters.filter(function (c) { return c.paragraphs && c.paragraphs.length > 0; });
+      }
+
+      function parseTextToChapters(rawText, bookTitle) {
+        var pagesSplit = String(rawText || '').split(/\n{3,}|\f/);
+        return parseStrictChapters(pagesSplit, {
+          strictFaslOnly: state.prefs.strictFaslOnly,
+          bookTitle: bookTitle || 'متن کتاب'
+        });
+      }
+
+      function rebuildBookChapters(book, strictFasl) {
+        if (!book) return false;
+        var sourcePages = (Array.isArray(book.rawPages) && book.rawPages.length)
+          ? book.rawPages
+          : (book.chapters || []).map(function (c) {
+              return (c.title ? c.title + '\n' : '') + (c.paragraphs || []).join('\n');
+            });
+        if (!sourcePages.length) return false;
+        var rebuilt = parseStrictChapters(sourcePages, {
+          strictFaslOnly: strictFasl !== false,
+          bookTitle: book.title
+        });
+        if (!rebuilt.length) return false;
+        book.chapters = rebuilt;
+        book.updatedAt = Date.now();
+        return true;
+      }
+
+      // -------------------- READER THEME, TYPOGRAPHY & TIMED TURN HELPERS --------------------
+      var READER_THEMES = {
+        espresso: { bg: '#22201D', text: '#F3F0EC', flap: ['#181614', '#2C2925', '#3B3731'] },
+        charcoal: { bg: '#151515', text: '#ECECEC', flap: ['#0A0A0A', '#222222', '#303030'] },
+        sepia:    { bg: '#F3EAD8', text: '#2C251D', flap: ['#C9BCA4', '#E5D8C0', '#F9F3E6'] },
+        light:    { bg: '#FFFFFF', text: '#1E1C1A', flap: ['#CCCCCC', '#EAEAEA', '#FFFFFF'] }
+      };
+
+      function getTheme() {
+        return READER_THEMES[state.prefs.theme] || READER_THEMES.espresso;
+      }
+
+      function getFontCss() {
+        var f = state.prefs.font;
+        if (f === 'kahroba') return "'Vazirmatn', Georgia, serif";
+        if (f === 'iranyekan') return "'Vazirmatn', Tahoma, sans-serif";
+        if (f === 'iransans') return "'Vazirmatn', system-ui, sans-serif";
+        if (f === 'anjoman') return "'Vazirmatn', Arial, sans-serif";
+        return "'Vazirmatn', Tahoma, Arial, sans-serif";
+      }
+
+      function getFontSizePx() {
+        var pct = Math.max(80, Math.min(400, Number(state.prefs.fontPct) || 180));
+        return Math.round(12 + (pct - 80) * 0.12);
+      }
+
+      function getLineHeightVal() {
+        var pct = Math.max(85, Math.min(200, Number(state.prefs.lhPct) || 115));
+        return ((pct / 100) * 1.55).toFixed(2);
+      }
+
+      function getPadPx() {
+        if (state.prefs.margin === 'wide') return 34;
+        if (state.prefs.margin === 'narrow') return 10;
+        return 20;
+      }
+
+      function setupTimedTurn() {
+        if (timedInterval) { clearInterval(timedInterval); timedInterval = null; }
+        if (activeBook && state.prefs.timedTurn && !state.prefs.vertical) {
+          timedInterval = setInterval(function () {
+            if (activeBook && !isHudOpen && !isSelMode && !isAnimating) turnPage('next');
+          }, 12000);
+        }
+      }
+
+      // -------------------- LIBRARY, CATEGORIES, HOME & SUBPAGE RENDERERS --------------------
+      function renderBookCard(b, isCarousel) {
+        var pct = Math.max(0, Math.min(100, Number(b.progress) || 0));
+        var coverHtml = b.coverImage
+          ? '<img class="cover-img" src="' + esc(b.coverImage) + '" alt="' + esc(b.title) + '" onerror="this.style.display=\'none\'" />'
+          : '<div class="cover-art" style="background:' + esc(b.coverBg || 'linear-gradient(155deg,#2D6A4F,#081C15)') + ';">' +
+              '<span class="cover-badge">EPUB</span>' +
+              '<div class="cover-title">' + esc(b.title) + '</div>' +
+              '<div class="cover-author">' + esc(b.author || 'نویسنده') + '</div>' +
+            '</div>';
+        return '<article class="book-card' + (isCarousel ? ' carousel-item' : '') + '">' +
+          '<div class="cover-wrap" data-action="open-book" data-id="' + esc(b.id) + '">' + coverHtml + '</div>' +
+          '<div class="prog-track"><div class="prog-fill' + (pct > 0 ? ' has-prog' : '') + '" style="width:' + pct + '%;"></div></div>' +
+          '<div class="card-foot">' +
+            '<span class="card-pct">' + (pct > 0 ? (toFa(pct) + '٪') : '') + '</span>' +
+            '<div class="card-foot-left">' +
+              '<span style="color:var(--text-main);opacity:0.85;display:inline-flex;" title="ذخیره‌شده"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM10 17l-3.5-3.5 1.41-1.41L10 14.17l4.59-4.59L16 11l-6 6z"/></svg></span>' +
+              '<button type="button" data-action="book-menu" data-id="' + esc(b.id) + '" class="dots-btn" aria-label="گزینه‌ها">•••</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }
+
+      function renderLibrary() {
+        var activeBooks = state.books.filter(function (b) { return !b.trashed; })
+          .sort(function (a, b) { return (b.lastOpenedAt || b.createdAt || 0) - (a.lastOpenedAt || a.createdAt || 0); });
+
+        var car = $('libraryCarousel');
+        if (car) {
+          car.innerHTML = activeBooks.length
+            ? activeBooks.map(function (b) { return renderBookCard(b, true); }).join('')
+            : '<div class="panel" style="width:100%;text-align:center;color:var(--text-muted);padding:24px;">هنوز کتابی در کتابخانه ندارید. روی «+ افزودن کتاب» بزنید.</div>';
+        }
+
+        var shList = $('shelvesList');
+        if (shList) {
+          shList.innerHTML = (state.shelves || []).map(function (sh) {
+            var shBooks = (sh.bookIds || []).map(function (id) {
+              return state.books.find(function (b) { return b.id === id && !b.trashed; });
+            }).filter(Boolean);
+            var front = shBooks[0];
+            var frontHtml = front && front.coverImage
+              ? '<img src="' + esc(front.coverImage) + '" style="width:100%;height:100%;object-fit:cover;" alt="" />'
+              : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:4px;background:' + esc((front && front.coverBg) || 'linear-gradient(155deg,#3E3A34,#22201D)') + ';">' + esc(front ? front.title : sh.name) + '</div>';
+
+            return '<button type="button" data-action="open-sub" data-type="shelf" data-id="' + esc(sh.id) + '" data-title="' + esc(sh.name) + '" class="shelf-card">' +
+              '<div class="shelf-stack"><div class="shelf-stack-b2"></div><div class="shelf-stack-b1"></div><div class="shelf-stack-front">' + frontHtml + '</div></div>' +
+              '<div class="shelf-info">' +
+                '<div class="shelf-title">' + esc(sh.name) + '</div>' +
+                '<div class="shelf-meta"><span>📖 ' + toFa(shBooks.length) + '</span></div>' +
+                '<div class="shelf-meta"><span class="owner-avatar">' + esc(sh.avatar || 'Y') + '</span><span>' + esc(sh.owner || 'Yosef MZ') + '</span></div>' +
+              '</div>' +
+              '<span style="color:var(--text-muted);font-size:18px;">‹</span>' +
+            '</button>';
+          }).join('');
+        }
+      }
+
+      function renderCategories() {
+        var activeBooks = state.books.filter(function (b) { return !b.trashed; });
+        var cats = ['همه'];
+        activeBooks.forEach(function (b) {
+          var c = cleanStr(b.category || 'عمومی');
+          if (c && cats.indexOf(c) < 0) cats.push(c);
+        });
+        if (cats.indexOf(state.activeCat) < 0) state.activeCat = 'همه';
+
+        var chips = $('catChips');
+        if (chips) {
+          chips.innerHTML = cats.map(function (c) {
+            return '<button type="button" data-action="set-cat" data-cat="' + esc(c) + '" class="chip-btn' + (state.activeCat === c ? ' active' : '') + '">' + esc(c) + '</button>';
+          }).join('');
+        }
+
+        var q = cleanStr(($('catSearch') && $('catSearch').value) || '').toLowerCase();
+        var filtered = activeBooks.filter(function (b) {
+          var okCat = state.activeCat === 'همه' || cleanStr(b.category || 'عمومی') === state.activeCat;
+          var okQ = !q || (b.title || '').toLowerCase().indexOf(q) >= 0 || (b.author || '').toLowerCase().indexOf(q) >= 0;
+          return okCat && okQ;
+        });
+
+        var grid = $('catGrid');
+        if (grid) {
+          grid.innerHTML = filtered.length
+            ? filtered.map(function (b) { return renderBookCard(b, false); }).join('')
+            : '<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:26px;">کتابی یافت نشد.</div>';
+        }
+      }
+
+      function renderHome() {
+        var activeBooks = state.books.filter(function (b) { return !b.trashed; })
+          .sort(function (a, b) { return (b.lastOpenedAt || b.createdAt || 0) - (a.lastOpenedAt || a.createdAt || 0); });
+        var cont = $('homeContinue');
+        if (cont) {
+          var last = activeBooks[0];
+          cont.innerHTML = last
+            ? '<div class="panel" style="flex-direction:row;align-items:center;justify-content:space-between;gap:12px;">' +
+                '<div style="min-width:0;flex:1;">' +
+                  '<div style="font-size:11.5px;color:var(--accent-blue);font-weight:700;">ادامه مطالعه</div>' +
+                  '<div style="font-size:14.5px;font-weight:800;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(last.title) + '</div>' +
+                  '<div style="font-size:12px;color:var(--text-muted);margin-top:2px;">' + toFa(last.progress || 0) + '٪ مطالعه شده</div>' +
+                '</div>' +
+                '<button type="button" data-action="open-book" data-id="' + esc(last.id) + '" class="btn-primary" style="flex-shrink:0;">ادامه</button>' +
+              '</div>'
+            : '';
+        }
+        var grid = $('homeGrid');
+        if (grid) {
+          grid.innerHTML = activeBooks.length
+            ? activeBooks.map(function (b) { return renderBookCard(b, false); }).join('')
+            : '<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:26px;">کتابی برای نمایش وجود ندارد.</div>';
+        }
+      }
+
+      function renderSubpage() {
+        if (!state.subpage) return;
+        var sp = state.subpage, grid = $('subGrid'), bar = $('subBar'), searchWrap = $('subSearchWrap');
+        var q = cleanStr(($('subSearch') && $('subSearch').value) || '').toLowerCase();
+        bar.classList.add('hidden'); bar.innerHTML = '';
+        searchWrap.classList.toggle('hidden', sp.type !== 'collection');
+
+        if (sp.type === 'bookmarks') {
+          var items = [];
+          state.books.filter(function (b) { return !b.trashed; }).forEach(function (b) {
+            (b.bookmarks || []).forEach(function (bm) {
+              items.push({ book: b, page: bm.page || 0 });
+            });
+          });
+          grid.innerHTML = items.length ? items.map(function (it) {
+            return '<button type="button" data-action="open-book" data-id="' + esc(it.book.id) + '" data-page="' + it.page + '" class="panel" style="grid-column:1/-1;text-align:right;gap:4px;">' +
+              '<strong style="font-size:14px;">' + esc(it.book.title) + '</strong>' +
+              '<span style="font-size:12px;color:var(--accent-blue);">نشانک در صفحه ' + toFa(it.page + 1) + '</span>' +
+            '</button>';
+          }).join('') : '<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:32px;">هنوز صفحه‌ای نشانه‌گذاری نشده است.</div>';
+          return;
+        }
+
+        if (sp.type === 'shelf') {
+          var sh = state.shelves.find(function (s) { return s.id === sp.id; });
+          if (!sh) return switchTab('library');
+          bar.classList.remove('hidden');
+          bar.innerHTML = '<button type="button" data-action="open-shelf-add-books" data-id="' + esc(sh.id) + '" class="btn-primary" style="flex:1;">+ افزودن کتاب به قفسه</button>' +
+            '<button type="button" data-action="del-shelf" data-id="' + esc(sh.id) + '" class="btn-danger">حذف قفسه</button>';
+          var shBooks = (sh.bookIds || []).map(function (id) {
+            return state.books.find(function (b) { return b.id === id && !b.trashed; });
+          }).filter(Boolean);
+          grid.innerHTML = shBooks.length
+            ? shBooks.map(function (b) { return renderBookCard(b, false); }).join('')
+            : '<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:32px;">این قفسه خالی است.</div>';
+          return;
+        }
+
+        var list = state.books.filter(function (b) {
+          if (sp.filter === 'trash') return !!b.trashed;
+          if (b.trashed) return false;
+          if (sp.filter === 'finished') return !!b.finished;
+          return true;
+        }).filter(function (b) {
+          return !q || (b.title || '').toLowerCase().indexOf(q) >= 0 || (b.author || '').toLowerCase().indexOf(q) >= 0;
+        });
+
+        grid.innerHTML = list.length
+          ? list.map(function (b) { return renderBookCard(b, false); }).join('')
+          : '<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:32px;">کتابی در این بخش وجود ندارد.</div>';
+      }
+
+      function renderCurrentView() {
+        if (state.subpage) return renderSubpage();
+        if (state.activeTab === 'categories') return renderCategories();
+        if (state.activeTab === 'home') return renderHome();
+        if (state.activeTab === 'library') return renderLibrary();
+      }
+
+      function switchTab(tab) {
+        state.activeTab = tab;
+        state.subpage = null;
+        ['library', 'categories', 'fidiplus', 'home', 'subpage'].forEach(function (v) {
+          var el = $('view-' + v);
+          if (el) el.classList.toggle('hidden', v !== tab);
+        });
+        ['library', 'categories', 'fidiplus', 'home'].forEach(function (t) {
+          var btn = $('bnav-' + t);
+          if (btn) btn.classList.toggle('active', t === tab);
+        });
+        $('headerBackBtn').classList.add('hidden');
+        $('librarySegBar').classList.toggle('hidden', tab !== 'library');
+        var titles = { library: 'کتابخانهٔ من', categories: 'دسته‌ها', fidiplus: 'فیدی‌پلاس', home: 'خانه' };
+        $('mainHeading').textContent = titles[tab] || 'کتابخانهٔ من';
+        renderCurrentView();
+        window.scrollTo(0, 0);
+      }
+
+      async function readZipEntries(arrayBuffer) {
+        var bytes = new Uint8Array(arrayBuffer);
+        var dv = new DataView(arrayBuffer);
+        var eocd = -1;
+        for (var i = bytes.length - 22; i >= Math.max(0, bytes.length - 65558); i--) {
+          if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+        }
+        if (eocd < 0) throw new Error('Invalid ZIP/EPUB');
+        var total = dv.getUint16(eocd + 10, true);
+        var cdOff = dv.getUint32(eocd + 16, true);
+        var dec = new TextDecoder('utf-8');
+        var entries = {}, pos = cdOff;
+
+        for (var n = 0; n < total && pos + 46 <= bytes.length; n++) {
+          if (dv.getUint32(pos, true) !== 0x02014b50) break;
+          var method = dv.getUint16(pos + 10, true);
+          var compSize = dv.getUint32(pos + 20, true);
+          var nameLen = dv.getUint16(pos + 28, true);
+          var extraLen = dv.getUint16(pos + 30, true);
+          var commentLen = dv.getUint16(pos + 32, true);
+          var localOff = dv.getUint32(pos + 42, true);
+          var name = dec.decode(bytes.subarray(pos + 46, pos + 46 + nameLen));
+          pos += 46 + nameLen + extraLen + commentLen;
+
+          var lNameLen = dv.getUint16(localOff + 26, true);
+          var lExtraLen = dv.getUint16(localOff + 28, true);
+          var dataStart = localOff + 30 + lNameLen + lExtraLen;
+          var rawSlice = bytes.subarray(dataStart, dataStart + compSize);
+
+          if (method === 0) {
+            entries[name] = rawSlice;
+          } else if (method === 8 && typeof DecompressionStream !== 'undefined') {
+            try {
+              var ds = new DecompressionStream('deflate-raw');
+              var w = ds.writable.getWriter();
+              w.write(rawSlice); w.close();
+              entries[name] = new Uint8Array(await new Response(ds.readable).arrayBuffer());
+            } catch (e) {}
+          }
+        }
+        return entries;
+      }
+
+      async function importEpubFile(file) {
+        var entries = await readZipEntries(await file.arrayBuffer());
+        var dec = new TextDecoder('utf-8');
+        var parser = new DOMParser();
+        var title = file.name.replace(/\.[^/.]+$/, ''), author = 'نویسنده';
+        var htmlNames = [];
+
+        if (entries['META-INF/container.xml']) {
+          var cDoc = parser.parseFromString(dec.decode(entries['META-INF/container.xml']), 'application/xml');
+          var rf = cDoc.querySelector('rootfile');
+          var opfPath = rf ? rf.getAttribute('full-path') : '';
+          var baseDir = opfPath.indexOf('/') >= 0 ? opfPath.slice(0, opfPath.lastIndexOf('/') + 1) : '';
+          if (opfPath && entries[opfPath]) {
+            var oDoc = parser.parseFromString(dec.decode(entries[opfPath]), 'application/xml');
+            var tEl = oDoc.querySelector('title'); if (tEl && cleanStr(tEl.textContent)) title = cleanStr(tEl.textContent);
+            var aEl = oDoc.querySelector('creator'); if (aEl && cleanStr(aEl.textContent)) author = cleanStr(aEl.textContent);
+            var manifest = {};
+            Array.from(oDoc.querySelectorAll('manifest item')).forEach(function (it) {
+              manifest[it.getAttribute('id')] = baseDir + decodeURIComponent(it.getAttribute('href') || '');
+            });
+            Array.from(oDoc.querySelectorAll('spine itemref')).forEach(function (ref) {
+              var h = manifest[ref.getAttribute('idref')];
+              if (h && entries[h]) htmlNames.push(h);
+            });
+          }
+        }
+        if (!htmlNames.length) {
+          htmlNames = Object.keys(entries).filter(function (k) { return /\.(x?html?|htm)$/i.test(k) && !/nav\.xhtml$/i.test(k); }).sort();
+        }
+
+        var chapters = [];
+        htmlNames.forEach(function (name) {
+          var doc = parser.parseFromString(dec.decode(entries[name]), 'text/html');
+          if (!doc || !doc.body) return;
+          var hEl = doc.body.querySelector('h1,h2,h3');
+          var chTitle = hEl ? cleanStr(hEl.textContent) : '';
+          var paras = Array.from(doc.body.querySelectorAll('p, div')).filter(function (el) {
+            return el.tagName === 'P' || !el.querySelector('p,div');
+          }).map(function (el) { return cleanStr(el.textContent); }).filter(Boolean);
+          if (!paras.length) {
+            var rawT = cleanStr(doc.body.textContent);
+            if (rawT) paras = [rawT];
+          }
+          if (paras.length) {
+            chapters.push({ id: 'ch-' + (chapters.length + 1), title: chTitle || ('بخش ' + toFa(chapters.length + 1)), paragraphs: paras });
+          }
+        });
+        if (!chapters.length) throw new Error('Empty EPUB');
+
+        var book = {
+          id: 'book-' + Date.now(),
+          title: title,
+          author: author,
+          category: 'عمومی',
+          coverBg: 'linear-gradient(155deg, #4C1D95, #1E1B4B)',
+          coverImage: '',
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+          lastOpenedAt: Date.now(),
+          progress: 0,
+          currentPage: 0,
+          finished: false,
+          trashed: false,
+          bookmarks: [],
+          highlights: [],
+          chapters: chapters
+        };
+        state.books.unshift(book);
+        saveAllState(true, book);
+        renderLibrary();
+        toast('کتاب EPUB «' + book.title + '» به کتابخانه اضافه شد.');
+        switchTab('library');
+        openBook(book.id, 0);
+      }
+
+      function upsertConvBook(pArr, isFinal) {
+        var title = $('convTitle').value.trim() || 'کتاب دیجیتال جدید';
+        var author = $('convAuthor').value.trim() || 'نویسنده';
+        var parsedChapters = parseStrictChapters(pArr, {
+          strictFaslOnly: state.prefs.strictFaslOnly,
+          bookTitle: title
+        });
+        var totalChars = parsedChapters.reduce(function (sum, ch) {
+          return sum + (ch.paragraphs || []).join('').length;
+        }, 0);
+        if (!parsedChapters.length || totalChars === 0) return null;
+
+        var now = Date.now();
+        if (!convBook) {
+          convBook = {
+            id: 'book-' + now,
+            title: title,
+            author: author,
+            category: 'عمومی',
+            coverBg: 'linear-gradient(155deg, #2D6A4F, #081C15)',
+            coverImage: convCover,
+            createdAt: now,
+            updatedAt: now,
+            lastOpenedAt: now,
+            progress: 0,
+            currentPage: 0,
+            finished: false,
+            trashed: false,
+            bookmarks: [],
+            highlights: [],
+            rawPages: pArr.slice(),
+            chapters: parsedChapters
+          };
+          state.books.unshift(convBook);
+        } else {
+          convBook.title = title;
+          convBook.author = author;
+          convBook.updatedAt = now;
+          convBook.rawPages = pArr.slice();
+          convBook.chapters = parsedChapters;
+          if (!state.books.some(function (b) { return b.id === convBook.id; })) {
+            state.books.unshift(convBook);
+          }
+        }
+        saveAllState(!!isFinal, convBook);
+        renderLibrary();
+        return convBook;
+      }
+
+      async function startConversion() {
+        if (!pdfDoc) return toast('ابتدا فایل PDF انتخاب کنید.', 'warning');
+        var sP = Math.max(1, Number($('convStart').value) || 1);
+        var eP = Math.min(pdfDoc.numPages, Math.max(sP, Number($('convEnd').value) || pdfDoc.numPages));
+        var mode = (document.querySelector('input[name="convMode"]:checked') || {}).value || 'auto';
+        var customKey = ($('convApiKey') && $('convApiKey').value) || '';
+        if (customKey) { try { localStorage.setItem('fidibo_v9_apikey', customKey.trim()); } catch (e) {} }
+        state.prefs.strictFaslOnly = $('convStrictFasl') ? $('convStrictFasl').checked : true;
+        convStopped = false;
+        convOpenOnStop = true;
+        convPagesMap = {};
+        convBook = null;
+
+        $('pdfErrCard').classList.add('hidden');
+        $('pdfProgCard').classList.remove('hidden');
+        $('convEditorCard').classList.add('hidden');
+        $('progPct').textContent = '۰٪';
+        $('progBar').style.width = '0%';
+        $('progStatus').textContent = 'شروع پردازش...';
+        $('progLive').textContent = 'در حال آماده‌سازی صفحات...';
+
+        var total = eP - sP + 1, done = 0, pageNums = [], aiFailCount = 0, batchNum = 0;
+        for (var i = sP; i <= eP; i++) pageNums.push(i);
+
+        try {
+          for (var idx = 0; idx < pageNums.length && !convStopped; idx += 3) {
+            var batch = pageNums.slice(idx, idx + 3);
+            await Promise.all(batch.map(async function (p) {
+              if (convStopped) return;
+              try {
+                var pg = await pdfDoc.getPage(p);
+                var nativeTxt = '';
+                try { nativeTxt = await extractNativePdfPageText(pg); } catch (eNat) { nativeTxt = ''; }
+
+                var finalTxt = nativeTxt;
+                var needAi = (mode === 'ai' || mode === 'translate') ||
+                             (mode === 'auto' && (nativeTxt.length < 30 || isCorruptedPersian(nativeTxt)));
+
+                if (needAi) {
+                  var vp = pg.getViewport({ scale: 1.35 }), c = document.createElement('canvas');
+                  c.width = vp.width; c.height = vp.height;
+                  await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+                  var aiTxt = await geminiOcr(c.toDataURL('image/jpeg', 0.72).split(',')[1], mode === 'translate', customKey);
+                  if (aiTxt && aiTxt.trim()) {
+                    finalTxt = aiTxt;
+                  } else {
+                    aiFailCount++;
+                    finalTxt = nativeTxt;
+                  }
+                }
+
+                var cleaned = cleanStr(finalTxt);
+                if (cleaned && !isMetaOrEmpty(cleaned)) {
+                  convPagesMap[p] = cleaned;
+                  $('progLive').textContent = 'صفحه ' + toFa(p) + ' (' + toFa(cleaned.length) + ' کاراکتر): ' + cleaned.slice(0, 160);
+                } else {
+                  $('progLive').textContent = 'صفحه ' + toFa(p) + ': صفحه خالی یا شناسنامه (رد شد)';
+                }
+              } catch (e) {
+                $('progLive').textContent = 'صفحه ' + toFa(p) + ': خطا در خواندن صفحه';
+              }
+              done++;
+              var pct = Math.round((done / total) * 100);
+              $('progPct').textContent = toFa(pct) + '٪';
+              $('progBar').style.width = pct + '%';
+              $('progStatus').textContent = 'صفحه ' + toFa(done) + ' از ' + toFa(total);
+            }));
+
+            batchNum++;
+            var curKeys = Object.keys(convPagesMap).map(Number).sort(function (a, b) { return a - b; });
+            if (curKeys.length && (batchNum === 1 || batchNum % 2 === 0)) {
+              var saved = upsertConvBook(curKeys.map(function (k) { return convPagesMap[k]; }), false);
+              if (saved) {
+                $('progStatus').textContent = 'صفحه ' + toFa(done) + ' از ' + toFa(total) + ' • ذخیره خودکار ✓';
+              }
+            }
+          }
+          await finishConversion(convOpenOnStop, aiFailCount);
+        } catch (err) {
+          console.error('Conversion error:', err);
+          $('pdfProgCard').classList.add('hidden');
+          $('pdfErrMsg').textContent = 'هنگام تبدیل خطایی رخ داد. اگر بخشی از صفحات پردازش شده بود، می‌توانید آن را در کتابخانه مشاهده کنید یا دوباره تلاش نمایید.';
+          $('pdfErrCard').classList.remove('hidden');
+          toast('خطا در تبدیل PDF.', 'error');
+        }
+      }
+
+      async function finishConversion(openNow, aiFailCount) {
+        $('pdfProgCard').classList.add('hidden');
+        var pArr = Object.keys(convPagesMap).map(Number).sort(function (a, b) { return a - b; }).map(function (k) { return convPagesMap[k]; });
+        var full = pArr.join('\n\n').trim();
+        var savedBook = upsertConvBook(pArr, true);
+
+        if (!savedBook) {
+          $('pdfErrMsg').textContent = aiFailCount > 0
+            ? 'این PDF احتمالاً اسکن‌شده است و ارتباط با سرویس OCR برقرار نشد. لطفاً کلید API جمنای را وارد کرده و دوباره تلاش کنید.'
+            : 'در بازه صفحات انتخاب‌شده هیچ متن قابل خواندنی یافت نشد. بازه صفحات را بررسی کنید یا حالت OCR هوشمند کامل را انتخاب نمایید.';
+          $('pdfErrCard').classList.remove('hidden');
+          return toast('متنی از این PDF استخراج نشد.', 'error');
+        }
+
+        $('edTitle').value = savedBook.title;
+        $('edAuthor').value = savedBook.author;
+        $('edText').value = full;
+        $('convEditorCard').classList.remove('hidden');
+        toast('کتاب «' + savedBook.title + '» در کتابخانه ذخیره شد (' + toFa(savedBook.chapters.length) + ' بخش).');
+        if (openNow) {
+          switchTab('library');
+          openBook(savedBook.id, 0);
+        }
+      }
+
+      function scheduleRepaginate() {
+        if (!activeBook || state.prefs.vertical) return;
+        if (repagTimer) cancelAnimationFrame(repagTimer);
+        repagTimer = requestAnimationFrame(function () {
+          repagTimer = null;
+          paginateBook(true);
+        });
+      }
+
+      function applyReaderStyles(repaginate) {
+        var th = getTheme();
+        $('readerView').style.backgroundColor = th.bg;
+        $('readerView').style.color = th.text;
+        ['readerPageCard', 'underPageLayer', 'activePageLayer', 'zoomCenterCard', 'zoomPrevCard', 'zoomNextCard'].forEach(function (id) {
+          var el = $(id);
+          if (el) { el.style.backgroundColor = th.bg; el.style.color = th.text; }
+        });
+        var fCss = getFontCss(), fPx = getFontSizePx() + 'px', lh = getLineHeightVal(), pad = getPadPx() + 'px';
+        ['underPageText', 'activePageText', 'scrollContent'].forEach(function (id) {
+          var el = $(id);
+          el.style.fontFamily = fCss; el.style.fontSize = fPx; el.style.lineHeight = lh;
+          el.style.textAlign = state.prefs.align; el.style.paddingLeft = pad; el.style.paddingRight = pad;
+        });
+        var br = state.prefs.sysBright ? 100 : state.prefs.brightness;
+        $('brightnessDimmer').style.opacity = String(Math.max(0, ((100 - br) / 100) * 0.7));
+        $('paginatedViewport').classList.toggle('hidden', state.prefs.vertical);
+        $('scrollViewport').classList.toggle('hidden', !state.prefs.vertical);
+        if (!state.prefs.vertical) $('scrollContent').innerHTML = '';
+        setupTimedTurn();
+        if (repaginate && !state.prefs.vertical && activeBook) scheduleRepaginate();
+      }
+
+      function renderBlocksHtml(blocks, forMeasure) {
+        var hls = (activeBook && activeBook.highlights) || [];
+        var wiRef = { v: 0 };
+        return blocks.map(function (blk) {
+          if (blk.type === 'h2') return '<h2 class="reader-ch-title">' + esc(stripFootnotes(blk.text)) + '</h2>';
+          var txt = blk.text, charCols = null;
+          if (!forMeasure && hls.length) {
+            charCols = new Array(txt.length);
+            hls.forEach(function (h) {
+              var idx = h.text ? txt.indexOf(h.text) : -1;
+              if (idx >= 0) for (var c = idx; c < idx + h.text.length; c++) charCols[c] = h.color;
+            });
+          }
+          return '<p class="reader-p">' + parseFootnotesInText(txt, forMeasure, charCols, wiRef) + '</p>';
+        }).join('');
+      }
+
+      function paginateBook(keepRatio) {
+        if (!activeBook || state.prefs.vertical) return;
+        var prevTotal = pages.length;
+        var prevRatio = (keepRatio && prevTotal > 1) ? (curPage / (prevTotal - 1)) : -1;
+
+        var vp = $('paginatedViewport'), meas = $('paginationMeasurer'), pad = getPadPx();
+        var vpW = Math.max(vp.clientWidth || 0, Math.min(window.innerWidth, 680), 300);
+        var vpH = Math.max(vp.clientHeight || 0, window.innerHeight - 108, 400);
+        var innerW = Math.max(180, vpW - pad * 2);
+        var contentH = Math.max(200, vpH - 46);
+
+        var fCss = getFontCss(), fPx = getFontSizePx(), lh = getLineHeightVal();
+        meas.style.width = innerW + 'px';
+        meas.style.fontFamily = fCss;
+        meas.style.fontSize = fPx + 'px';
+        meas.style.lineHeight = lh;
+        meas.style.textAlign = state.prefs.align;
+
+        var sampleStr = 'آقا و خانم دورسلی ساکن خانه شماره چهار خیابان پریوت درایو بودند';
+        meas.innerHTML =
+          '<h2 class="reader-ch-title">فصل</h2>' +
+          '<p class="reader-p">سلام</p>' +
+          '<span style="display:inline-block;white-space:nowrap;">' + sampleStr + '</span>';
+
+        var h2El = meas.children[0], pEl = meas.children[1], spanEl = meas.children[2];
+        var h2LineH = Math.max(22, h2El.offsetHeight || Math.round(fPx * 1.35 * 1.5));
+        var h2MarginB = parseFloat(getComputedStyle(h2El).marginBottom) || 14;
+        var pLineH = Math.max(18, pEl.offsetHeight || Math.round(fPx * parseFloat(lh)));
+        var pMarginB = parseFloat(getComputedStyle(pEl).marginBottom) || Math.round(fPx * 0.72);
+        var domSampleW = spanEl.offsetWidth || 0;
+        meas.innerHTML = '';
+
+        measureCtx.font = '400 ' + fPx + 'px ' + fCss;
+        var canvasSampleW = measureCtx.measureText(sampleStr).width || 1;
+        var ratio = domSampleW > 20 ? Math.max(0.88, Math.min(1.28, domSampleW / canvasSampleW)) : 1.04;
+        var spaceW = (measureCtx.measureText(' ').width || (fPx * 0.28)) * ratio;
+        var safeInnerW = innerW * 0.93;
+
+        var wCache = Object.create(null);
+        function getWordW(rawWord) {
+          var vis = rawWord.indexOf('[') >= 0 ? rawWord.replace(FN_ANY_RE, '[۱]') : rawWord;
+          var cached = wCache[vis];
+          if (cached !== undefined) return cached;
+          var w = measureCtx.measureText(vis).width * ratio;
+          wCache[vis] = w;
+          return w;
+        }
+
+        function countH2Lines(titleTxt) {
+          var prevFont = measureCtx.font;
+          measureCtx.font = '800 ' + Math.round(fPx * 1.35) + 'px ' + fCss;
+          var tw = measureCtx.measureText(stripFootnotes(titleTxt)).width * ratio;
+          measureCtx.font = prevFont;
+          return Math.max(1, Math.ceil(tw / safeInnerW));
+        }
+
+        var newPages = [], starts = [];
+        (activeBook.chapters || []).forEach(function (ch, chIdx) {
+          starts[chIdx] = newPages.length;
+          var titleTxt = ch.title || ('فصل ' + toFa(chIdx + 1));
+          var blks = [{ type: 'h2', text: titleTxt }];
+          var usedH = countH2Lines(titleTxt) * h2LineH + h2MarginB;
+
+          (ch.paragraphs || []).forEach(function (p) {
+            var txt = cleanStr(p);
+            if (!txt) return;
+            var words = txt.split(/\s+/);
+            if (!words.length) return;
+
+            if (blks.length && usedH + pLineH > contentH) {
+              newPages.push({ blocks: blks, chIdx: chIdx });
+              blks = [];
+              usedH = 0;
+            }
+
+            var chunk = [], lineW = 0, pLines = 1;
+            for (var wi = 0; wi < words.length; wi++) {
+              var word = words[wi];
+              var wW = getWordW(word);
+              var addW = lineW > 0 ? (spaceW + wW) : wW;
+
+              if (lineW > 0 && lineW + addW > safeInnerW) {
+                if (usedH + (pLines + 1) * pLineH <= contentH) {
+                  pLines++;
+                  lineW = wW;
+                  chunk.push(word);
+                } else {
+                  if (chunk.length) blks.push({ type: 'p', text: chunk.join(' ') });
+                  newPages.push({ blocks: blks, chIdx: chIdx });
+                  blks = [];
+                  usedH = 0;
+                  chunk = [word];
+                  lineW = wW;
+                  pLines = 1;
+                }
+              } else {
+                lineW += addW;
+                chunk.push(word);
+              }
+            }
+
+            if (chunk.length) {
+              blks.push({ type: 'p', text: chunk.join(' ') });
+              usedH += pLines * pLineH + pMarginB;
+            }
+          });
+
+          if (blks.length) newPages.push({ blocks: blks, chIdx: chIdx });
+        });
+
+        pages = newPages.length ? newPages : [{ blocks: [{ type: 'p', text: 'متنی یافت نشد.' }], chIdx: 0 }];
+        chStartPages = starts;
+        if (prevRatio >= 0) curPage = Math.round(prevRatio * (pages.length - 1));
+        curPage = Math.min(pages.length - 1, Math.max(0, curPage));
+        renderPage(curPage, false);
+      }
+
+      function renderScrollMode() {
+        if (!activeBook || !state.prefs.vertical) return;
+        $('scrollContent').innerHTML = (activeBook.chapters || []).map(function (ch) {
+          var blks = [{ type: 'h2', text: ch.title }].concat((ch.paragraphs || []).map(function (t) { return { type: 'p', text: t }; }));
+          return '<section style="margin-bottom:28px;border-bottom:1px solid var(--border);padding-bottom:18px;">' + renderBlocksHtml(blks, false) + '</section>';
+        }).join('');
+      }
+
+      // -------------------- 3D PAPER PAGE-CURL --------------------
+      function resetCurl() {
+        if (curlRaf) { cancelAnimationFrame(curlRaf); curlRaf = null; }
+        isAnimating = false;
+        $('activePageLayer').style.clipPath = 'none';
+        $('activePageLayer').style.webkitClipPath = 'none';
+        $('underPageLayer').style.display = 'none';
+        $('curlFlapLayer').style.display = 'none';
+      }
+
+      function clipPoly(poly, mx, my, nx, ny, keepPos) {
+        var out = [];
+        for (var i = 0; i < poly.length; i++) {
+          var a = poly[i], b = poly[(i + 1) % poly.length];
+          var da = (a.x - mx) * nx + (a.y - my) * ny, db = (b.x - mx) * nx + (b.y - my) * ny;
+          var inA = keepPos ? da >= 0 : da <= 0, inB = keepPos ? db >= 0 : db <= 0;
+          if (inA) out.push(a);
+          if (inA !== inB) { var t = da / (da - db); out.push({ x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) }); }
+        }
+        return out;
+      }
+
+      function drawCurl(px, py, cy) {
+        var vp = $('paginatedViewport'), W = vp.clientWidth, H = vp.clientHeight;
+        if (!W || !H) return;
+        $('underPageLayer').style.display = 'flex';
+        var flp = $('curlFlapLayer'); flp.style.display = 'block';
+        var dpr = Math.min(1.5, window.devicePixelRatio || 1);
+        if (flp.width !== Math.round(W * dpr) || flp.height !== Math.round(H * dpr)) {
+          flp.width = Math.round(W * dpr); flp.height = Math.round(H * dpr);
+        }
+        var ctx = flp.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+        var dx = px, dy = py - cy, d2 = dx * dx + dy * dy;
+        if (d2 < 9) { $('activePageLayer').style.clipPath = 'none'; return; }
+
+        var mx = px * 0.5, my = (cy + py) * 0.5, dist = Math.sqrt(d2), ux = dx / dist, uy = dy / dist;
+        var rect = [{ x: 0, y: 0 }, { x: W, y: 0 }, { x: W, y: H }, { x: 0, y: H }];
+        var rem = clipPoly(rect, mx, my, dx, dy, true), peeled = clipPoly(rect, mx, my, dx, dy, false);
+        var polyStr = rem.length >= 3 ? 'polygon(' + rem.map(function (p) { return p.x.toFixed(1) + 'px ' + p.y.toFixed(1) + 'px'; }).join(',') + ')' : 'polygon(0 0,0 0,0 0)';
+        $('activePageLayer').style.clipPath = polyStr; $('activePageLayer').style.webkitClipPath = polyStr;
+        if (peeled.length < 3) return;
+
+        var flap = peeled.map(function (v) {
+          var proj = ((v.x - mx) * dx + (v.y - my) * dy) / d2;
+          return { x: v.x - 2 * proj * dx, y: v.y - 2 * proj * dy };
+        });
+        var th = getTheme();
+        var shW = Math.min(34, dist * 0.25);
+
+        ctx.save();
+        var sg = ctx.createLinearGradient(mx, my, mx - ux * shW, my - uy * shW);
+        sg.addColorStop(0, 'rgba(0,0,0,0.42)');
+        sg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = sg;
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+
+        ctx.save();
+        ctx.beginPath(); flap.forEach(function (p, i) { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); }); ctx.closePath();
+        var fg = ctx.createLinearGradient(mx, my, mx + ux * Math.max(44, dist * 0.5), my + uy * Math.max(44, dist * 0.5));
+        fg.addColorStop(0, th.flap[0]); fg.addColorStop(0.35, th.flap[1]); fg.addColorStop(1, th.flap[2]);
+        ctx.fillStyle = fg; ctx.fill();
+        ctx.restore();
+      }
+
+      function animateCurl(fx, fy, tx, ty, cy, dur, done) {
+        if (curlRaf) cancelAnimationFrame(curlRaf);
+        isAnimating = true;
+        var t0 = performance.now();
+        function step(now) {
+          var t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+          drawCurl(fx + (tx - fx) * e, fy + (ty - fy) * e, cy);
+          if (t < 1) curlRaf = requestAnimationFrame(step);
+          else { resetCurl(); if (done) done(); }
+        }
+        curlRaf = requestAnimationFrame(step);
+      }
+
+      function updateZoomCarousel() {
+        if (!pages.length) return;
+        var isBm = activeBook && (activeBook.bookmarks || []).some(function (x) { return x.page === curPage; });
+        $('zoomBmBtn').classList.toggle('active', !!isBm);
+        $('zoomCenterText').innerHTML = renderBlocksHtml(pages[curPage].blocks, true);
+        $('zoomCenterFoot').textContent = toFa(curPage + 1);
+        $('zoomPrevCard').style.visibility = curPage > 0 ? 'visible' : 'hidden';
+        if (curPage > 0) { $('zoomPrevText').innerHTML = renderBlocksHtml(pages[curPage - 1].blocks, true); $('zoomPrevFoot').textContent = toFa(curPage); }
+        $('zoomNextCard').style.visibility = curPage < pages.length - 1 ? 'visible' : 'hidden';
+        if (curPage < pages.length - 1) { $('zoomNextText').innerHTML = renderBlocksHtml(pages[curPage + 1].blocks, true); $('zoomNextFoot').textContent = toFa(curPage + 2); }
+      }
+
+      function setHud(open) {
+        isHudOpen = open;
+        $('readerChrome').classList.toggle('open', open);
+        $('zoomCarouselWrap').classList.toggle('hidden', !open || state.prefs.vertical);
+        $('readerTouchArea').style.opacity = (open && !state.prefs.vertical) ? '0' : '1';
+        if (open && !state.prefs.vertical) updateZoomCarousel();
+      }
+
+      function renderPage(idx, save) {
+        resetCurl(); exitSel(); $('footnotePopup').classList.remove('open');
+        curPage = Math.max(0, Math.min(pages.length - 1, idx));
+        $('activePageText').innerHTML = pages[curPage] ? renderBlocksHtml(pages[curPage].blocks, false) : '';
+        var pct = pages.length <= 1 ? 100 : Math.round(((curPage + 1) / pages.length) * 100);
+        $('readerPageFooter').textContent = toFa(curPage + 1);
+        $('readerProgText').textContent = toFa(curPage + 1) + ' از ' + toFa(pages.length) + ' صفحه - ' + toFa(pct) + '٪';
+        $('readerSlider').value = pct;
+        if (isHudOpen) updateZoomCarousel();
+        if (save && activeBook) {
+          activeBook.currentPage = curPage; activeBook.progress = pct;
+          if (pct >= 98) activeBook.finished = true;
+          saveAllState(false, activeBook);
+        }
+      }
+
+      function turnPage(dir) {
+        if (state.prefs.vertical || isAnimating) return;
+        var target = dir === 'next' ? curPage + 1 : curPage - 1;
+        if (target < 0) return;
+        if (target >= pages.length) return toast('به پایان کتاب رسیدید.');
+        if (!state.prefs.animation) return renderPage(target, true);
+        var vp = $('paginatedViewport'), W = Math.max(vp.clientWidth, 300), H = Math.max(vp.clientHeight, 400);
+        if (dir === 'next') {
+          $('activePageText').innerHTML = renderBlocksHtml(pages[curPage].blocks, false);
+          $('underPageText').innerHTML = renderBlocksHtml(pages[target].blocks, false);
+          animateCurl(20, H * 0.14, W * 2.1, H * 0.28, 0, 300, function () { renderPage(target, true); });
+        } else {
+          $('activePageText').innerHTML = renderBlocksHtml(pages[target].blocks, false);
+          $('underPageText').innerHTML = renderBlocksHtml(pages[curPage].blocks, false);
+          animateCurl(W * 2.1, H * 0.24, 0, 0, 0, 300, function () { renderPage(target, true); });
+        }
+      }
+
+      function openBook(id, jumpPage) {
+        $('actionOverlay').classList.remove('open');
+        var b = state.books.find(function (x) { return x.id === id; });
+        if (!b) return;
+        activeBook = b; activeBook.lastOpenedAt = Date.now();
+        curPage = typeof jumpPage === 'number' ? jumpPage : (b.currentPage || 0);
+        $('readerView').classList.add('open');
+        $('hudBookTitle').textContent = b.title;
+        setHud(false);
+        applyReaderStyles(false);
+        if (state.prefs.vertical) renderScrollMode();
+        requestAnimationFrame(function () {
+          if (!state.prefs.vertical) paginateBook(false);
+          saveAllState(false, activeBook);
+        });
+      }
+
+      function closeReader() {
+        if (timedInterval) { clearInterval(timedInterval); timedInterval = null; }
+        resetCurl(); exitSel(); $('footnotePopup').classList.remove('open');
+        $('settingsOverlay').classList.remove('open');
+        $('rsheetOverlay').classList.remove('open');
+        $('readerChrome').classList.remove('open');
+        $('readerView').classList.remove('open');
+        $('scrollContent').innerHTML = '';
+        if (activeBook) saveAllState(true, activeBook);
+        activeBook = null;
+        renderCurrentView();
+      }
+
+      // -------------------- 1-SECOND LONG PRESS SELECTION --------------------
+      function cancelHold() {
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+        if (holdRaf) { cancelAnimationFrame(holdRaf); holdRaf = null; }
+        holdWord = null;
+        $('longPressRing').classList.remove('open');
+      }
+
+      function startHoldRing(x, y) {
+        var ring = $('longPressRing'), arc = $('longPressArc');
+        ring.style.left = x + 'px'; ring.style.top = y + 'px';
+        function tick() {
+          if (!holdTimer) return;
+          var dt = Date.now() - holdStart;
+          if (dt >= 250) {
+            ring.classList.add('open');
+            arc.setAttribute('stroke-dashoffset', (125.66 * (1 - Math.min(1, (dt - 250) / 750))).toFixed(1));
+          }
+          if (dt < 1000) holdRaf = requestAnimationFrame(tick);
+        }
+        holdRaf = requestAnimationFrame(tick);
+      }
+
+      function enterSel(wordEl) {
+        cancelHold();
+        if (navigator.vibrate) try { navigator.vibrate(25); } catch (e) {}
+        var root = state.prefs.vertical ? $('scrollContent') : $('activePageText');
+        selWords = Array.from(root.querySelectorAll('.w'));
+        var idx = selWords.indexOf(wordEl);
+        if (idx < 0) return;
+        isSelMode = true; selA = idx; selB = idx;
+        updateSel();
+      }
+
+      function updateSel() {
+        var a = Math.min(selA, selB), b = Math.max(selA, selB), arr = [];
+        for (var i = 0; i < selWords.length; i++) {
+          var on = i >= a && i <= b;
+          selWords[i].classList.toggle('w-sel', on);
+          if (on) arr.push(selWords[i].textContent);
+        }
+        selText = arr.join(' ').trim();
+        matchHlId = null;
+        ((activeBook && activeBook.highlights) || []).forEach(function (h) {
+          if (h.text && (h.text.indexOf(selText) >= 0 || selText.indexOf(h.text) >= 0)) matchHlId = h.id;
+        });
+        $('rmHlBtn').classList.toggle('hidden', !matchHlId);
+        var r = selWords[a].getBoundingClientRect(), tb = $('highlightBar');
+        tb.classList.add('open');
+        var w = tb.offsetWidth || 260;
+        tb.style.left = Math.max(10, Math.min(window.innerWidth - w - 10, r.left + r.width / 2 - w / 2)) + 'px';
+        tb.style.top = (r.top > 72 ? r.top - 54 : r.bottom + 12) + 'px';
+      }
+
+      function exitSel() {
+        cancelHold();
+        if (!isSelMode) return;
+        isSelMode = false; selWords.forEach(function (el) { el.classList.remove('w-sel'); });
+        selWords = []; selText = ''; matchHlId = null;
+        $('highlightBar').classList.remove('open');
+      }
+
+      function bindReaderGestures() {
+        var stage = $('readerTouchArea'), sx = 0, sy = 0, st = 0, dragging = false;
+
+        stage.addEventListener('pointerdown', function (e) {
+          if (!activeBook || isHudOpen || e.button === 2) return;
+          if (e.target.closest('button, a, input, .fn-badge, .reader-chrome, .popover, [data-action]')) return;
+          $('footnotePopup').classList.remove('open');
+          var wEl = e.target.closest('.w');
+          if (isSelMode) {
+            if (wEl) { var idx = selWords.indexOf(wEl); if (idx >= 0) { selB = idx; updateSel(); } }
+            else exitSel();
+            return;
+          }
+          sx = e.clientX; sy = e.clientY; st = Date.now(); dragging = false; curlDir = null;
+          if (wEl && state.prefs.penHl) {
+            holdStart = st; holdWord = wEl; startHoldRing(sx, sy);
+            holdTimer = setTimeout(function () { if (holdWord && !dragging) enterSel(holdWord); }, 1000);
+          }
+        });
+
+        stage.addEventListener('pointermove', function (e) {
+          if (!activeBook || isHudOpen || isSelMode || state.prefs.vertical || isAnimating) return;
+          if (e.buttons === 0 && e.pointerType === 'mouse') return;
+          var dx = e.clientX - sx, dy = e.clientY - sy;
+          if (holdTimer && Math.hypot(dx, dy) > 10) cancelHold();
+          if (!dragging && Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy)) {
+            cancelHold(); dragging = true; curlDir = dx > 0 ? 'next' : 'prev';
+            var vp = $('paginatedViewport'), r = vp.getBoundingClientRect();
+            curlCornerY = (sy - r.top) > r.height * 0.55 ? r.height : 0;
+            if (curlDir === 'next' && curPage < pages.length - 1) {
+              $('activePageText').innerHTML = renderBlocksHtml(pages[curPage].blocks, false);
+              $('underPageText').innerHTML = renderBlocksHtml(pages[curPage + 1].blocks, false);
+            } else if (curlDir === 'prev' && curPage > 0) {
+              $('activePageText').innerHTML = renderBlocksHtml(pages[curPage - 1].blocks, false);
+              $('underPageText').innerHTML = renderBlocksHtml(pages[curPage].blocks, false);
+            } else { dragging = false; curlDir = null; return; }
+          }
+          if (dragging && state.prefs.animation) {
+            var r2 = $('paginatedViewport').getBoundingClientRect();
+            curlX = Math.max(8, (e.clientX - r2.left) * 1.2);
+            curlY = curlCornerY === 0 ? Math.max(18, Math.min(r2.height * 0.45, (e.clientY - r2.top) * 0.45 + 18)) : Math.min(r2.height - 18, Math.max(r2.height * 0.55, e.clientY - r2.top));
+            drawCurl(curlX, curlY, curlCornerY);
+          }
+        });
+
+        stage.addEventListener('pointerup', function (e) {
+          cancelHold();
+          if (!activeBook || isHudOpen || isSelMode) return;
+          if (e.target.closest('button, a, input, .fn-badge, .reader-chrome, .popover, [data-action]')) return;
+          var dx = e.clientX - sx, dy = e.clientY - sy, dt = Date.now() - st;
+          if (dragging) {
+            dragging = false;
+            var vp = $('paginatedViewport'), W = Math.max(vp.clientWidth, 300), H = Math.max(vp.clientHeight, 400);
+            if (!state.prefs.animation) {
+              if (curlDir === 'next' && dx > W * 0.2) renderPage(curPage + 1, true);
+              else if (curlDir === 'prev' && dx < -W * 0.2) renderPage(curPage - 1, true);
+              else renderPage(curPage, false);
+              return;
+            }
+            if (curlDir === 'next') {
+              if (dx > W * 0.2) animateCurl(curlX, curlY, W * 2.1, curlCornerY === 0 ? H * 0.25 : H * 0.75, curlCornerY, 280, function () { renderPage(curPage + 1, true); });
+              else animateCurl(curlX, curlY, 0, curlCornerY, curlCornerY, 220, function () { renderPage(curPage, false); });
+            } else if (curlDir === 'prev') {
+              if (dx < -W * 0.2) animateCurl(curlX, curlY, 0, curlCornerY, curlCornerY, 280, function () { renderPage(curPage - 1, true); });
+              else animateCurl(curlX, curlY, W * 2.1, curlCornerY === 0 ? H * 0.25 : H * 0.75, curlCornerY, 220, function () { renderPage(curPage, false); });
+            }
+            return;
+          }
+          if (dt < 350 && Math.abs(dx) < 10 && Math.abs(dy) < 10) {
+            var r = $('readerPageCard').getBoundingClientRect();
+            var relX = (e.clientX - r.left) / Math.max(1, r.width);
+            if (!state.prefs.vertical) {
+              if (relX < 0.22) return turnPage('next');
+              if (relX > 0.78) return turnPage('prev');
+            }
+            setHud(true);
+          }
+        });
+      }
+
+      // -------------------- PDF.JS LAZY LOADER & GEMINI VISION OCR --------------------
+      function loadPdfJs() {
+        var cdns = [
+          {
+            lib: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+            worker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
+          },
+          {
+            lib: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+            worker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'
+          }
+        ];
+        return new Promise(function (resolve, reject) {
+          if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = cdns[0].worker;
+            return resolve(window.pdfjsLib);
+          }
+          var idx = 0;
+          function tryNext() {
+            if (idx >= cdns.length) return reject(new Error('pdf.js failed to load'));
+            var curCdn = cdns[idx++];
+            var s = document.createElement('script');
+            s.src = curCdn.lib;
+            s.onload = function () {
+              if (window.pdfjsLib) {
+                pdfjsLib.GlobalWorkerOptions.workerSrc = curCdn.worker;
+                resolve(window.pdfjsLib);
+              } else tryNext();
+            };
+            s.onerror = tryNext;
+            document.head.appendChild(s);
+          }
+          tryNext();
+        });
+      }
+
+      async function openPdfDocumentSafe(pdfjs, arrayBuffer) {
+        try {
+          return await pdfjs.getDocument({ data: arrayBuffer.slice(0) }).promise;
+        } catch (err) {
+          return await pdfjs.getDocument({ data: arrayBuffer.slice(0), disableWorker: true }).promise;
+        }
+      }
+
+      async function extractNativePdfPageText(pg) {
+        var tc = await pg.getTextContent();
+        var rows = [];
+        (tc.items || []).forEach(function (it) {
+          var str = String(it.str || '');
+          if (!str.trim()) return;
+          var x = (it.transform && it.transform[4]) || 0;
+          var y = (it.transform && it.transform[5]) || 0;
+          var row = rows.find(function (r) { return Math.abs(r.y - y) <= 4; });
+          if (!row) { row = { y: y, items: [] }; rows.push(row); }
+          row.items.push({ str: str, x: x });
+        });
+        rows.sort(function (a, b) { return b.y - a.y; });
+        var lines = rows.map(function (r) {
+          var rawJoin = r.items.map(function (i) { return i.str; }).join(' ');
+          var isFa = (rawJoin.match(/[\u0600-\u06FF]/g) || []).length >= (rawJoin.match(/[a-zA-Z]/g) || []).length;
+          r.items.sort(function (a, b) { return isFa ? (b.x - a.x) : (a.x - b.x); });
+          return cleanStr(r.items.map(function (i) { return i.str; }).join(' '));
+        }).filter(Boolean);
+        return lines.join('\n');
+      }
+
+      async function geminiOcr(b64, isTranslate, customKey) {
+        var apiKey = cleanStr(customKey || '');
+        var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + apiKey;
+        var prompt = isTranslate
+          ? 'متن این صفحه را به‌صورت روان، دقیق و ادبی به فارسی ترجمه کن.\n- اگر صفحه کاملاً خالی است فقط [[EMPTY_PAGE]] بنویس.\n- شماره صفحه و سرصفحه تکراری را حذف کن.\n- سرفصل‌های اصلی (Chapter / فصل) را با [[CHAPTER: فصل ...]] بنویس.\n- ساختار پاراگراف‌ها را حفظ کن و فقط ترجمه فارسی خالص را برگردان.'
+          : 'فقط متن خالص فارسی این صفحه را استخراج کن.\n- اگر صفحه خالی یا تزئینی است فقط [[EMPTY_PAGE]] بنویس.\n- اگر صفحه شناسنامه (شابک/تیراژ/لیتوگرافی/ناشر) یا فهرست مطالب چاپی است فقط [[SKIP_META]] بنویس.\n- سرصفحه تکراری بالای صفحه و شماره صفحه بالا/پایین را کاملاً حذف کن.\n- فقط اگر در صفحه دقیقاً کلمه «فصل» (مثل فصل اول، فصل ۲) وجود دارد آن را با [[CHAPTER: فصل ...]] بنویس.\n- پاورقی‌های پایین صفحه (به‌خصوص معادل‌های انگلیسی مثل 1. Dursley) را از پایین صفحه حذف کن و دقیقاً کنار کلمه فارسی مربوطه به شکل [[FN:1|Dursley]] قرار بده.\n- خطوط شکسته یک پاراگراف را به هم وصل کن.';
+        var payload = {
+          contents: [{ role: 'user', parts: [{ text: prompt }, { inlineData: { mimeType: 'image/jpeg', data: b64 } }] }],
+          generationConfig: { temperature: 0.1 }
+        };
+        for (var a = 0; a < 3; a++) {
+          try {
+            var ctrl = new AbortController();
+            var timer = setTimeout(function () { ctrl.abort(); }, 25000);
+            var res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+              signal: ctrl.signal
+            });
+            clearTimeout(timer);
+            if (res.ok) {
+              var j = await res.json();
+              var out = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts && j.candidates[0].content.parts[0] && j.candidates[0].content.parts[0].text) || '';
+              if (out.trim()) return out;
+            }
+          } catch (e) {}
+          if (a < 2) await new Promise(function (r) { setTimeout(r, Math.pow(2, a) * 1000); });
+        }
+        return '';
+      }
+
+      function syncSettingsUI() {
+        ['kahroba', 'iranyekan', 'farhang', 'iransans', 'anjoman'].forEach(function (f) { $('fn-' + f).classList.toggle('active', state.prefs.font === f); });
+        $('lblFontPct').textContent = '٪ ' + toFa(state.prefs.fontPct);
+        $('lblLhPct').textContent = '٪ ' + toFa(state.prefs.lhPct);
+        ['justify', 'right', 'center', 'left'].forEach(function (a) { $('al-' + a).classList.toggle('active', state.prefs.align === a); });
+        ['wide', 'med', 'narrow'].forEach(function (m) { $('mg-' + m).classList.toggle('active', state.prefs.margin === m); });
+        ['light', 'sepia', 'charcoal', 'espresso'].forEach(function (t) {
+          $('th-' + t).classList.toggle('active', state.prefs.theme === t);
+          $('th-' + t).textContent = state.prefs.theme === t ? '✓' : '';
+        });
+        $('brightSlider').value = state.prefs.brightness;
+        $('sysBrightChk').checked = !!state.prefs.sysBright;
+        if ($('tocStrictChk')) $('tocStrictChk').checked = state.prefs.strictFaslOnly !== false;
+        ['animation', 'vertical', 'volKeys', 'timedTurn', 'penHl'].forEach(function (k) { $('sw-' + k).classList.toggle('on', !!state.prefs[k]); });
+      }
+
+      // -------------------- SHEETS, FOOTNOTES & ACTION HANDLERS --------------------
+      function showFootnotePopover(triggerEl, fnText) {
+        var pop = $('footnotePopup'), txtEl = $('fnPopoverText');
+        if (!pop || !txtEl) return;
+        txtEl.textContent = fnText;
+        pop.classList.add('open');
+        var r = triggerEl.getBoundingClientRect();
+        var pw = pop.offsetWidth || 220, ph = pop.offsetHeight || 56;
+        var left = Math.max(12, Math.min(window.innerWidth - pw - 12, r.left + r.width / 2 - pw / 2));
+        var top = r.top > ph + 18 ? (r.top - ph - 10) : (r.bottom + 10);
+        pop.style.left = left + 'px';
+        pop.style.top = Math.max(12, top) + 'px';
+      }
+
+      function openRsheet(mode) {
+        if (!activeBook) return;
+        var overlay = $('rsheetOverlay'), body = $('rsheetBody');
+        var isTabMode = (mode === 'toc' || mode === 'bookmarks' || mode === 'highlights');
+        $('tocTabsBar').classList.toggle('hidden', !isTabMode);
+        $('tocEditBtn').classList.toggle('hidden', mode !== 'toc');
+        $('tocFixBtn').classList.toggle('hidden', mode !== 'toc');
+        $('tocStrictBar').classList.toggle('hidden', mode !== 'toc');
+        if ($('tocStrictChk')) $('tocStrictChk').checked = state.prefs.strictFaslOnly !== false;
+
+        ['toc', 'bookmarks', 'highlights'].forEach(function (t) {
+          var btn = $('rtab-' + t);
+          if (btn) btn.classList.toggle('active', t === mode);
+        });
+
+        var titles = { toc: 'فهرست مطالب', bookmarks: 'نشانک‌ها', highlights: 'هایلایت و یادداشت', search: 'جست‌وجو در کتاب' };
+        $('rsheetTitle').textContent = titles[mode] || 'فهرست مطالب';
+        $('tocEditBtn').textContent = isTocEdit ? 'پایان' : 'ویرایش';
+
+        if (mode === 'toc') {
+          var curChIdx = (pages[curPage] && typeof pages[curPage].chIdx === 'number') ? pages[curPage].chIdx : 0;
+          var chs = activeBook.chapters || [];
+          body.innerHTML = chs.length ? chs.map(function (ch, idx) {
+            var pg = typeof chStartPages[idx] === 'number' ? chStartPages[idx] : 0;
+            var delBtn = (isTocEdit && idx > 0)
+              ? '<button type="button" data-action="del-toc-ch" data-idx="' + idx + '" class="btn-danger" style="padding:4px 8px;font-size:11px;margin-right:8px;">ادغام</button>'
+              : '';
+            return '<div class="toc-item' + (idx === curChIdx ? ' active' : '') + '">' +
+              '<button type="button" data-action="jump-page" data-page="' + pg + '" style="flex:1;text-align:right;font-weight:inherit;color:inherit;">' + esc(stripFootnotes(ch.title)) + '</button>' +
+              '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">' + delBtn + '<span style="font-size:12.5px;color:var(--text-muted);">' + toFa(pg + 1) + '</span></div>' +
+            '</div>';
+          }).join('') : '<div style="text-align:center;color:var(--text-muted);padding:24px;">فصلی ثبت نشده است.</div>';
+        } else if (mode === 'bookmarks') {
+          var bms = (activeBook.bookmarks || []).slice().sort(function (a, b) { return a.page - b.page; });
+          body.innerHTML = bms.length ? bms.map(function (bm) {
+            return '<div class="toc-item">' +
+              '<button type="button" data-action="jump-page" data-page="' + bm.page + '" style="flex:1;text-align:right;">صفحه ' + toFa(bm.page + 1) + '</button>' +
+              '<button type="button" data-action="del-bm-item" data-page="' + bm.page + '" class="btn-danger" style="padding:4px 8px;font-size:11px;">حذف</button>' +
+            '</div>';
+          }).join('') : '<div style="text-align:center;color:var(--text-muted);padding:24px;">نشانکی ثبت نشده است.</div>';
+        } else if (mode === 'highlights') {
+          var hls = activeBook.highlights || [];
+          body.innerHTML = hls.length ? hls.map(function (hl) {
+            return '<div class="panel" style="gap:6px;">' +
+              '<div style="font-size:13px;line-height:1.7;">«' + esc(hl.text) + '»</div>' +
+              (hl.note ? '<div style="font-size:12px;color:var(--accent-blue);">یادداشت: ' + esc(hl.note) + '</div>' : '') +
+              '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">' +
+                '<button type="button" data-action="jump-page" data-page="' + (hl.page || 0) + '" style="font-size:12px;color:var(--text-muted);">صفحه ' + toFa((hl.page || 0) + 1) + '</button>' +
+                '<button type="button" data-action="del-hl-item" data-id="' + esc(hl.id) + '" class="btn-danger" style="padding:4px 8px;font-size:11px;">حذف</button>' +
+              '</div>' +
+            '</div>';
+          }).join('') : '<div style="text-align:center;color:var(--text-muted);padding:24px;">هایلایت یا یادداشتی ثبت نشده است.</div>';
+        } else if (mode === 'search') {
+          body.innerHTML = '<input id="readerSearchInput" type="text" class="input-field" placeholder="عبارت مورد نظر را وارد کنید..." /><div id="readerSearchResults" style="display:flex;flex-direction:column;gap:8px;"></div>';
+          var inp = $('readerSearchInput'), resBox = $('readerSearchResults');
+          inp.addEventListener('input', function () {
+            var q = cleanStr(inp.value);
+            if (q.length < 2) { resBox.innerHTML = ''; return; }
+            var hits = [];
+            pages.forEach(function (pg, idx) {
+              var txt = pg.blocks.map(function (b) { return stripFootnotes(b.text); }).join(' ');
+              var pos = txt.indexOf(q);
+              if (pos >= 0 && hits.length < 40) {
+                var sn = txt.slice(Math.max(0, pos - 35), Math.min(txt.length, pos + q.length + 55));
+                hits.push('<button type="button" data-action="jump-page" data-page="' + idx + '" class="panel" style="text-align:right;gap:4px;"><span style="font-size:11.5px;color:var(--accent-blue);font-weight:700;">صفحه ' + toFa(idx + 1) + '</span><span style="font-size:12.5px;line-height:1.6;">...' + esc(sn) + '...</span></button>');
+              }
+            });
+            resBox.innerHTML = hits.length ? hits.join('') : '<div style="text-align:center;color:var(--text-muted);padding:16px;">موردی یافت نشد.</div>';
+          });
+          setTimeout(function () { inp.focus(); }, 60);
+        }
+
+        overlay.classList.add('open');
+      }
+
+      function openPageGrid() {
+        if (!pages.length) return;
+        var grid = $('pageGridContent');
+        var maxCells = Math.min(pages.length, 90);
+        var html = '';
+        for (var i = 0; i < maxCells; i++) {
+          var txt = pages[i].blocks.map(function (b) { return stripFootnotes(b.text); }).join(' ').slice(0, 120);
+          html += '<button type="button" data-action="jump-page" data-page="' + i + '" class="page-grid-cell' + (i === curPage ? ' active' : '') + '">' +
+            '<span>' + esc(txt) + '</span>' +
+            '<strong style="text-align:center;font-size:11px;color:var(--accent-blue);">' + toFa(i + 1) + '</strong>' +
+          '</button>';
+        }
+        grid.innerHTML = html;
+        $('pageGridModal').classList.add('open');
+      }
+
+      function openBookMenu(bookId) {
+        var b = state.books.find(function (x) { return x.id === bookId; });
+        if (!b) return;
+        $('actionTitle').textContent = b.title;
+        var btns = [];
+        if (!b.trashed) {
+          btns.push('<button type="button" data-action="menu-open" data-id="' + b.id + '" class="action-btn">📖 مطالعه کتاب</button>');
+          btns.push('<button type="button" data-action="menu-shelf" data-id="' + b.id + '" class="action-btn">📚 افزودن به قفسه</button>');
+          btns.push('<button type="button" data-action="menu-fix" data-id="' + b.id + '" class="action-btn">✨ اصلاح خودکار فصل‌ها</button>');
+          btns.push('<button type="button" data-action="menu-epub" data-id="' + b.id + '" class="action-btn">⬇ دانلود فایل EPUB 3.0</button>');
+          btns.push('<button type="button" data-action="menu-txt" data-id="' + b.id + '" class="action-btn">⬇ دانلود فایل متنی TXT</button>');
+          btns.push('<button type="button" data-action="menu-finish" data-id="' + b.id + '" class="action-btn">' + (b.finished ? '↩ خارج کردن از مطالعه‌شده‌ها' : '✓ ثبت به عنوان مطالعه‌شده') + '</button>');
+          btns.push('<button type="button" data-action="menu-trash" data-id="' + b.id + '" class="action-btn" style="color:#FF8A80;">🗑 انتقال به حذف‌شده‌ها</button>');
+        } else {
+          btns.push('<button type="button" data-action="menu-restore" data-id="' + b.id + '" class="action-btn" style="color:var(--accent-green);">↩ بازیابی به کتابخانه</button>');
+          btns.push('<button type="button" data-action="menu-perm-del" data-id="' + b.id + '" class="action-btn" style="color:#FF8A80;">✕ حذف دائمی کتاب</button>');
+        }
+        $('actionButtons').innerHTML = btns.join('');
+        $('actionOverlay').classList.add('open');
+      }
+
+      function openAddToShelfModal(bookId) {
+        var list = $('addToShelfList');
+        if ($('addToShelfTitle')) $('addToShelfTitle').textContent = 'افزودن به قفسه';
+        if (!state.shelves.length) {
+          list.innerHTML = '<div style="font-size:12.5px;color:var(--text-muted);text-align:center;padding:12px;">ابتدا یک قفسه بسازید.</div>';
+        } else {
+          list.innerHTML = state.shelves.map(function (sh) {
+            var has = (sh.bookIds || []).indexOf(bookId) >= 0;
+            return '<button type="button" data-action="toggle-book-shelf" data-mode="book" data-sid="' + sh.id + '" data-bid="' + bookId + '" class="btn-secondary" style="justify-content:space-between;width:100%;">' +
+              '<span>' + esc(sh.name) + '</span><span>' + (has ? '✓ عضو قفسه' : '+ افزودن') + '</span>' +
+            '</button>';
+          }).join('');
+        }
+        $('addToShelfModal').classList.add('open');
+      }
+
+      function openShelfAddBooksModal(shelfId) {
+        var sh = state.shelves.find(function (s) { return s.id === shelfId; });
+        if (!sh) return;
+        var list = $('addToShelfList');
+        if ($('addToShelfTitle')) $('addToShelfTitle').textContent = 'افزودن کتاب به «' + sh.name + '»';
+        var actBooks = state.books.filter(function (b) { return !b.trashed; });
+        if (!actBooks.length) {
+          list.innerHTML = '<div style="font-size:12.5px;color:var(--text-muted);text-align:center;padding:12px;">کتابی در کتابخانه وجود ندارد.</div>';
+        } else {
+          list.innerHTML = actBooks.map(function (b) {
+            var has = (sh.bookIds || []).indexOf(b.id) >= 0;
+            return '<button type="button" data-action="toggle-book-shelf" data-mode="shelf" data-sid="' + sh.id + '" data-bid="' + b.id + '" class="btn-secondary" style="justify-content:space-between;width:100%;">' +
+              '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(b.title) + '</span><span style="flex-shrink:0;">' + (has ? '✓ در قفسه' : '+ افزودن') + '</span>' +
+            '</button>';
+          }).join('');
+        }
+        $('addToShelfModal').classList.add('open');
+      }
+
+      function handleGlobalClick(e) {
+        var fnPop = $('footnotePopup');
+        if (fnPop && fnPop.classList.contains('open') && !e.target.closest('#footnotePopup') && !e.target.closest('.fn-badge')) {
+          fnPop.classList.remove('open');
+        }
+
+        var el = e.target.closest('[data-action]');
+        if (!el) return;
+        var act = el.getAttribute('data-action');
+
+        if (act === 'close-sheet-bg') {
+          if (e.target === el) $(el.getAttribute('data-sheet')).classList.remove('open');
+          return;
+        }
+        if (act === 'close-modal-bg') {
+          if (e.target === el) $(el.getAttribute('data-modal')).classList.remove('open');
+          return;
+        }
+        if (act === 'close-sheet') return $(el.getAttribute('data-sheet')).classList.remove('open');
+        if (act === 'open-sheet') return $(el.getAttribute('data-sheet')).classList.add('open');
+        if (act === 'close-modal') return $(el.getAttribute('data-modal')).classList.remove('open');
+        if (act === 'open-modal') return $(el.getAttribute('data-modal')).classList.add('open');
+
+        if (act === 'nav-tab') return switchTab(el.getAttribute('data-tab'));
+        if (act === 'go-back') return switchTab(state.activeTab || 'library');
+
+        if (act === 'switch-seg') {
+          state.activeSeg = el.getAttribute('data-seg');
+          $('seg-books').classList.toggle('active', state.activeSeg === 'books');
+          $('seg-podcasts').classList.toggle('active', state.activeSeg === 'podcasts');
+          $('segBody-books').classList.toggle('hidden', state.activeSeg !== 'books');
+          $('segBody-podcasts').classList.toggle('hidden', state.activeSeg !== 'podcasts');
+          return;
+        }
+
+        if (act === 'open-sub') {
+          state.subpage = {
+            type: el.getAttribute('data-type'),
+            filter: el.getAttribute('data-filter') || 'all',
+            id: el.getAttribute('data-id') || '',
+            title: el.getAttribute('data-title') || ''
+          };
+          ['library', 'categories', 'fidiplus', 'home', 'subpage'].forEach(function (v) { $('view-' + v).classList.toggle('hidden', v !== 'subpage'); });
+          $('headerBackBtn').classList.remove('hidden');
+          $('librarySegBar').classList.add('hidden');
+          $('mainHeading').textContent = state.subpage.title || 'کتاب‌ها';
+          renderSubpage();
+          window.scrollTo(0, 0);
+          return;
+        }
+
+        if (act === 'set-cat') { state.activeCat = el.getAttribute('data-cat'); return renderCategories(); }
+
+        if (act === 'open-create-shelf') {
+          $('newShelfName').value = '';
+          var actBooks = state.books.filter(function (b) { return !b.trashed; });
+          $('shelfChecks').innerHTML = actBooks.map(function (b) {
+            return '<label style="display:flex;align-items:center;gap:8px;font-size:13px;padding:6px;background:var(--bg-app);border-radius:8px;cursor:pointer;"><input type="checkbox" value="' + b.id + '" /><span>' + esc(b.title) + '</span></label>';
+          }).join('');
+          return $('shelfModal').classList.add('open');
+        }
+
+        if (act === 'save-shelf') {
+          var name = cleanStr($('newShelfName').value);
+          if (!name) return toast('نام قفسه را وارد کنید.', 'warning');
+          var checked = Array.from($('shelfChecks').querySelectorAll('input:checked')).map(function (i) { return i.value; });
+          state.shelves.unshift({ id: 'sh-' + Date.now(), name: name, owner: 'Yosef MZ', avatar: 'Y', bookIds: checked });
+          saveAllState(true);
+          $('shelfModal').classList.remove('open');
+          renderLibrary();
+          return toast('قفسه ساخته شد.');
+        }
+
+        if (act === 'del-shelf') {
+          var sid = el.getAttribute('data-id');
+          state.shelves = state.shelves.filter(function (s) { return s.id !== sid; });
+          saveAllState(true);
+          toast('قفسه حذف شد.');
+          return switchTab('library');
+        }
+
+        if (act === 'open-book') {
+          var pAttr = el.getAttribute('data-page');
+          return openBook(el.getAttribute('data-id'), pAttr !== null ? Number(pAttr) : undefined);
+        }
+
+        if (act === 'book-menu') return openBookMenu(el.getAttribute('data-id'));
+        if (act === 'reader-more') { if (activeBook) openBookMenu(activeBook.id); return; }
+
+        if (act === 'menu-open') return openBook(el.getAttribute('data-id'));
+        if (act === 'menu-shelf') { $('actionOverlay').classList.remove('open'); return openAddToShelfModal(el.getAttribute('data-id')); }
+        if (act === 'open-shelf-add-books') return openShelfAddBooksModal(el.getAttribute('data-id'));
+        if (act === 'toggle-book-shelf') {
+          var sId = el.getAttribute('data-sid'), bId = el.getAttribute('data-bid'), mType = el.getAttribute('data-mode');
+          var shObj = state.shelves.find(function (s) { return s.id === sId; });
+          if (!shObj) return;
+          shObj.bookIds = shObj.bookIds || [];
+          var idxS = shObj.bookIds.indexOf(bId);
+          if (idxS >= 0) { shObj.bookIds.splice(idxS, 1); toast('از قفسه حذف شد.'); }
+          else { shObj.bookIds.push(bId); toast('به قفسه اضافه شد.'); }
+          saveAllState(true);
+          if (mType === 'shelf') openShelfAddBooksModal(sId); else openAddToShelfModal(bId);
+          renderCurrentView();
+          return;
+        }
+        if (act === 'menu-epub') { $('actionOverlay').classList.remove('open'); return exportEpub(state.books.find(function (x) { return x.id === el.getAttribute('data-id'); })); }
+        if (act === 'menu-txt') { $('actionOverlay').classList.remove('open'); return exportTxt(state.books.find(function (x) { return x.id === el.getAttribute('data-id'); })); }
+        if (act === 'menu-fix') {
+          $('actionOverlay').classList.remove('open');
+          var fb = state.books.find(function (x) { return x.id === el.getAttribute('data-id'); });
+          if (fb && rebuildBookChapters(fb, state.prefs.strictFaslOnly)) {
+            saveAllState(true, fb);
+            if (activeBook && activeBook.id === fb.id) { renderScrollMode(); paginateBook(false); }
+            toast('فصل‌بندی اصلاح شد (' + toFa(fb.chapters.length) + ' فصل).');
+          } else toast('تغییری نیاز نبود.');
+          return;
+        }
+        if (act === 'menu-finish') {
+          $('actionOverlay').classList.remove('open');
+          var finB = state.books.find(function (x) { return x.id === el.getAttribute('data-id'); });
+          if (finB) { finB.finished = !finB.finished; if (finB.finished) finB.progress = 100; saveAllState(true, finB); renderCurrentView(); }
+          return;
+        }
+        if (act === 'menu-trash') {
+          $('actionOverlay').classList.remove('open');
+          var trB = state.books.find(function (x) { return x.id === el.getAttribute('data-id'); });
+          if (trB) { trB.trashed = true; if (activeBook && activeBook.id === trB.id) closeReader(); saveAllState(true, trB); renderCurrentView(); toast('به حذف‌شده‌ها منتقل شد.'); }
+          return;
+        }
+        if (act === 'menu-restore') {
+          $('actionOverlay').classList.remove('open');
+          var rsB = state.books.find(function (x) { return x.id === el.getAttribute('data-id'); });
+          if (rsB) { rsB.trashed = false; saveAllState(true, rsB); renderCurrentView(); toast('کتاب بازیابی شد.'); }
+          return;
+        }
+        if (act === 'menu-perm-del') {
+          $('actionOverlay').classList.remove('open');
+          var delId = el.getAttribute('data-id');
+          state.books = state.books.filter(function (x) { return x.id !== delId; });
+          deleteBookRecord(delId);
+          saveAllState(true); renderCurrentView(); toast('کتاب برای همیشه حذف شد.');
+          return;
+        }
+
+        // Converter & Editor Actions
+        if (act === 'pick-file') return $('pdfInput').click();
+        if (act === 'manual-text') {
+          convBook = null; convCover = '';
+          $('edTitle').value = ''; $('edAuthor').value = 'نویسنده'; $('edText').value = '';
+          $('pdfErrCard').classList.add('hidden');
+          return $('convEditorCard').classList.remove('hidden');
+        }
+        if (act === 'start-conv') return startConversion();
+        if (act === 'stop-conv') {
+          convOpenOnStop = el.getAttribute('data-open') === 'true';
+          convStopped = true;
+          return;
+        }
+        if (act === 'ed-epub') return exportEpub({ id: 'ep-' + Date.now(), title: $('edTitle').value, author: $('edAuthor').value, chapters: parseTextToChapters($('edText').value, $('edTitle').value) });
+        if (act === 'ed-txt') return exportTxt({ title: $('edTitle').value, chapters: parseTextToChapters($('edText').value, $('edTitle').value) });
+        if (act === 'save-ed') {
+          var t = $('edTitle').value.trim() || 'کتاب دیجیتال', au = $('edAuthor').value.trim() || 'نویسنده', raw = $('edText').value.trim();
+          if (!raw) return toast('متن خالی است.', 'warning');
+          var chs = parseTextToChapters(raw, t);
+          if (!chs.length) return toast('متن معتبری برای ذخیره یافت نشد.', 'warning');
+          var isNew = !convBook;
+          var now = Date.now();
+          var b = convBook || { id: 'book-' + now, category: 'عمومی', coverBg: 'linear-gradient(155deg,#1D4E89,#0A192F)', coverImage: convCover, createdAt: now, updatedAt: now, lastOpenedAt: now, progress: 0, currentPage: 0, finished: false, trashed: false, bookmarks: [], highlights: [] };
+          b.title = t; b.author = au; b.updatedAt = now; b.rawPages = [raw]; b.chapters = chs;
+          if (isNew || !state.books.some(function (x) { return x.id === b.id; })) state.books.unshift(b);
+          convBook = null;
+          saveAllState(true, b);
+          renderLibrary();
+          toast('کتاب «' + b.title + '» به کتابخانه اضافه شد.');
+          switchTab('library');
+          return openBook(b.id, 0);
+        }
+
+        // Reader Actions
+        if (act === 'close-reader') return closeReader();
+        if (act === 'close-hud') return setHud(false);
+        if (act === 'zoom-step') {
+          var dir = el.getAttribute('data-dir');
+          var nextIdx = dir === 'next' ? curPage + 1 : curPage - 1;
+          if (nextIdx >= 0 && nextIdx < pages.length) renderPage(nextIdx, true);
+          return;
+        }
+        if (act === 'toggle-bm') {
+          if (!activeBook) return;
+          activeBook.bookmarks = activeBook.bookmarks || [];
+          var bIdx = activeBook.bookmarks.findIndex(function (x) { return x.page === curPage; });
+          if (bIdx >= 0) { activeBook.bookmarks.splice(bIdx, 1); toast('نشانک حذف شد.'); }
+          else { activeBook.bookmarks.push({ page: curPage }); toast('صفحه نشانه‌گذاری شد.'); }
+          updateZoomCarousel(); saveAllState(false, activeBook);
+          return;
+        }
+        if (act === 'open-rsheet') return openRsheet(el.getAttribute('data-sheet'));
+        if (act === 'open-page-grid') return openPageGrid();
+        if (act === 'jump-page') {
+          var jp = Number(el.getAttribute('data-page')) || 0;
+          $('rsheetOverlay').classList.remove('open');
+          $('pageGridModal').classList.remove('open');
+          setHud(false);
+          return renderPage(jp, true);
+        }
+        if (act === 'show-footnote') {
+          e.stopPropagation();
+          return showFootnotePopover(el, el.getAttribute('data-fn') || '');
+        }
+
+        // Highlight & Note Actions
+        if (act === 'apply-hl') {
+          if (!activeBook || !selText) return;
+          activeBook.highlights = activeBook.highlights || [];
+          if (matchHlId) {
+            var existing = activeBook.highlights.find(function (h) { return h.id === matchHlId; });
+            if (existing) existing.color = el.getAttribute('data-color');
+          } else {
+            activeBook.highlights.push({ id: 'hl-' + Date.now(), text: selText, color: el.getAttribute('data-color'), page: curPage, note: '' });
+          }
+          exitSel(); saveAllState(false, activeBook);
+          if (state.prefs.vertical) renderScrollMode(); else renderPage(curPage, false);
+          return toast('متن هایلایت شد.');
+        }
+        if (act === 'open-note') {
+          if (!selText) return;
+          $('notePreview').textContent = selText;
+          var exNote = matchHlId && activeBook && (activeBook.highlights || []).find(function (h) { return h.id === matchHlId; });
+          $('noteInput').value = exNote ? (exNote.note || '') : '';
+          return $('noteModal').classList.add('open');
+        }
+        if (act === 'save-note') {
+          if (!activeBook || !selText) return;
+          var nTxt = cleanStr($('noteInput').value);
+          activeBook.highlights = activeBook.highlights || [];
+          var exH = matchHlId && activeBook.highlights.find(function (h) { return h.id === matchHlId; });
+          if (exH) exH.note = nTxt;
+          else activeBook.highlights.push({ id: 'hl-' + Date.now(), text: selText, color: 'blue', page: curPage, note: nTxt });
+          $('noteModal').classList.remove('open');
+          exitSel(); saveAllState(false, activeBook);
+          if (state.prefs.vertical) renderScrollMode(); else renderPage(curPage, false);
+          return toast('یادداشت ذخیره شد.');
+        }
+        if (act === 'copy-sel') { if (selText) copyText(selText, 'متن کپی شد.'); return exitSel(); }
+        if (act === 'rm-hl') {
+          if (activeBook && matchHlId) {
+            activeBook.highlights = (activeBook.highlights || []).filter(function (h) { return h.id !== matchHlId; });
+            exitSel(); saveAllState(false, activeBook);
+            if (state.prefs.vertical) renderScrollMode(); else renderPage(curPage, false);
+            toast('هایلایت حذف شد.');
+          }
+          return;
+        }
+        if (act === 'exit-sel') return exitSel();
+        if (act === 'del-hl-item') {
+          if (!activeBook) return;
+          var hid = el.getAttribute('data-id');
+          activeBook.highlights = (activeBook.highlights || []).filter(function (h) { return h.id !== hid; });
+          saveAllState(false, activeBook); renderPage(curPage, false); return openRsheet('highlights');
+        }
+        if (act === 'del-bm-item') {
+          if (!activeBook) return;
+          var bp = Number(el.getAttribute('data-page'));
+          activeBook.bookmarks = (activeBook.bookmarks || []).filter(function (b) { return b.page !== bp; });
+          saveAllState(false, activeBook); updateZoomCarousel(); return openRsheet('bookmarks');
+        }
+
+        // TOC Editing & Fixing
+        if (act === 'toggle-toc-edit') { isTocEdit = !isTocEdit; return openRsheet('toc'); }
+        if (act === 'del-toc-ch') {
+          if (!activeBook) return;
+          var ci = Number(el.getAttribute('data-idx'));
+          if (ci > 0 && ci < activeBook.chapters.length) {
+            var rm = activeBook.chapters.splice(ci, 1)[0];
+            activeBook.chapters[ci - 1].paragraphs = (activeBook.chapters[ci - 1].paragraphs || []).concat([rm.title], rm.paragraphs || []);
+            saveAllState(true, activeBook); renderScrollMode(); paginateBook(false); openRsheet('toc');
+            toast('در فصل قبلی ادغام شد.');
+          }
+          return;
+        }
+        if (act === 'fix-active-book') {
+          if (!activeBook) return;
+          var strictVal = $('tocStrictChk') ? $('tocStrictChk').checked : true;
+          state.prefs.strictFaslOnly = strictVal;
+          if (rebuildBookChapters(activeBook, strictVal)) {
+            saveAllState(true, activeBook); renderScrollMode(); paginateBook(false); openRsheet('toc');
+            toast('فصل‌ها اصلاح شد (' + toFa(activeBook.chapters.length) + ' فصل).');
+          } else toast('ساختار فصل‌ها تغییری نداشت.');
+          return;
+        }
+
+        // Settings Sheet Actions
+        if (act === 'st-tab') {
+          var st = el.getAttribute('data-tab');
+          $('stTab-app').classList.toggle('active', st === 'app');
+          $('stTab-lay').classList.toggle('active', st === 'lay');
+          $('stBody-app').classList.toggle('hidden', st !== 'app');
+          $('stBody-lay').classList.toggle('hidden', st !== 'lay');
+          return;
+        }
+        if (act === 'set-pref') {
+          var k = el.getAttribute('data-k'), v = el.getAttribute('data-v');
+          state.prefs[k] = v;
+          syncSettingsUI(); applyReaderStyles(k !== 'theme'); saveAllState(false);
+          return;
+        }
+        if (act === 'step-pref') {
+          var sk = el.getAttribute('data-k'), d = Number(el.getAttribute('data-d')) || 0;
+          if (sk === 'fontPct') state.prefs.fontPct = Math.max(80, Math.min(400, state.prefs.fontPct + (d > 0 ? 20 : -20)));
+          if (sk === 'lhPct') state.prefs.lhPct = Math.max(85, Math.min(200, state.prefs.lhPct + d));
+          syncSettingsUI(); applyReaderStyles(true); saveAllState(false);
+          return;
+        }
+        if (act === 'toggle-pref') {
+          var tk = el.getAttribute('data-k');
+          state.prefs[tk] = !state.prefs[tk];
+          syncSettingsUI();
+          applyReaderStyles(tk === 'vertical');
+          if (tk === 'vertical' && state.prefs.vertical) renderScrollMode();
+          saveAllState(false);
+          return;
+        }
+
+        // Backup Export / Import
+        if (act === 'export-backup') {
+          var snap = JSON.stringify({ books: state.books, shelves: state.shelves, prefs: state.prefs, exportedAt: Date.now() }, null, 2);
+          var url = URL.createObjectURL(new Blob([snap], { type: 'application/json' })), a = document.createElement('a');
+          a.href = url; a.download = 'fidibo-plus-backup.json'; a.click(); URL.revokeObjectURL(url);
+          return toast('فایل پشتیبان دانلود شد.');
+        }
+        if (act === 'import-backup') return $('backupInput').click();
+      }
+
+      // -------------------- SYNCHRONOUS FAST BOOT --------------------
+      function boot() {
+        try { renderLibrary(); syncSettingsUI(); } catch (e) { console.error('Render init:', e); }
+        try { bindReaderGestures(); } catch (e) { console.error('Gesture init:', e); }
+
+        try {
+          var savedKey = localStorage.getItem('fidibo_v9_apikey');
+          if (savedKey && $('convApiKey')) $('convApiKey').value = savedKey;
+        } catch (e) {}
+
+        try {
+          document.addEventListener('keydown', function (e) {
+            if (!activeBook || !state.prefs.volKeys || state.prefs.vertical) return;
+            if (e.key === 'ArrowLeft' || e.key === 'PageDown' || e.key === 'ArrowDown' || e.key === 'AudioVolumeDown') turnPage('next');
+            else if (e.key === 'ArrowRight' || e.key === 'PageUp' || e.key === 'ArrowUp' || e.key === 'AudioVolumeUp') turnPage('prev');
+          });
+          var resizeTimer = null;
+          window.addEventListener('resize', function () {
+            if (!activeBook || state.prefs.vertical) return;
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function () { paginateBook(true); }, 180);
+          });
+          $('catSearch').addEventListener('input', renderCategories);
+          $('subSearch').addEventListener('input', renderSubpage);
+          $('brightSlider').addEventListener('input', function (e) {
+            state.prefs.sysBright = false; $('sysBrightChk').checked = false;
+            state.prefs.brightness = Number(e.target.value);
+            applyReaderStyles(false); saveAllState(false);
+          });
+          $('sysBrightChk').addEventListener('change', function (e) {
+            state.prefs.sysBright = e.target.checked;
+            applyReaderStyles(false); saveAllState(false);
+          });
+          if ($('tocStrictChk')) {
+            $('tocStrictChk').addEventListener('change', function (e) {
+              state.prefs.strictFaslOnly = e.target.checked;
+              saveAllState(false);
+            });
+          }
+          $('readerSlider').addEventListener('input', function (e) {
+            renderPage(Math.round((Number(e.target.value) / 100) * Math.max(0, pages.length - 1)), true);
+          });
+          $('backupInput').addEventListener('change', function (e) {
+            var f = e.target.files && e.target.files[0];
+            if (!f) return;
+            f.text().then(function (txt) {
+              var d = JSON.parse(txt);
+              if (Array.isArray(d.books)) state.books = d.books;
+              if (Array.isArray(d.shelves)) state.shelves = d.shelves;
+              if (d.prefs) state.prefs = Object.assign({}, state.prefs, d.prefs);
+              saveAllState(true); $('profileModal').classList.remove('open'); syncSettingsUI(); renderCurrentView(); toast('پشتیبان بازیابی شد.');
+            }).catch(function () { toast('فایل پشتیبان معتبر نیست.', 'error'); });
+            e.target.value = '';
+          });
+          $('pdfInput').addEventListener('change', async function (e) {
+            var f = e.target.files && e.target.files[0];
+            e.target.value = '';
+            if (!f) return;
+            convBook = null; convCover = '';
+            var base = f.name.replace(/\.[^/.]+$/, '');
+            $('convTitle').value = base; $('convAuthor').value = 'نویسنده';
+            $('edTitle').value = base; $('edAuthor').value = 'نویسنده';
+            var lowerName = f.name.toLowerCase();
+            if (lowerName.endsWith('.epub')) {
+              try {
+                toast('در حال خواندن فایل EPUB...');
+                await importEpubFile(f);
+              } catch (errEp) {
+                toast('خطا در خواندن فایل EPUB.', 'error');
+              }
+              return;
+            }
+            if (lowerName.endsWith('.txt')) {
+              $('edText').value = await f.text();
+              $('convEditorCard').classList.remove('hidden');
+              $('convEditorCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+              return toast('فایل متنی آماده ذخیره است.');
+            }
+            try {
+              toast('در حال بارگذاری PDF...');
+              var pdfjs = await loadPdfJs();
+              pdfDoc = await openPdfDocumentSafe(pdfjs, await f.arrayBuffer());
+              $('pdfErrCard').classList.add('hidden');
+              $('pdfPagesBadge').textContent = toFa(pdfDoc.numPages) + ' صفحه';
+              $('convStart').value = 1; $('convEnd').value = pdfDoc.numPages;
+              $('pdfCfgCard').classList.remove('hidden');
+              $('pdfCfgCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+              try {
+                var p1 = await pdfDoc.getPage(1), vp = p1.getViewport({ scale: 0.45 }), c = document.createElement('canvas');
+                c.width = vp.width; c.height = vp.height;
+                await p1.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+                convCover = c.toDataURL('image/jpeg', 0.65);
+              } catch (errCov) { convCover = ''; }
+            } catch (err) { toast('خطا در باز کردن PDF.', 'error'); }
+          });
+        } catch (e) { console.error('Listeners init:', e); }
+
+        try {
+          var metaRaw = localStorage.getItem('fidibo_v9_meta');
+          if (metaRaw) {
+            var mObj = JSON.parse(metaRaw);
+            if (Array.isArray(mObj.deletedIds)) state.deletedIds = mObj.deletedIds;
+            if (Array.isArray(mObj.shelves)) state.shelves = mObj.shelves;
+            if (mObj.prefs) state.prefs = Object.assign({}, state.prefs, mObj.prefs);
+          }
+          var fbBooks = loadBooksLocalFallback();
+          if (fbBooks) {
+            state.books = mergeBooksSafe(state.books, fbBooks);
+          }
+          syncSettingsUI();
+          renderCurrentView();
+        } catch (e) {}
+
+        try {
+          openDB().then(function (db) {
+            if (!db) return;
+            var tx = db.transaction(['kv', 'books'], 'readonly');
+            var metaReq = tx.objectStore('kv').get('meta');
+            var legacyReq = tx.objectStore('kv').get('app_state');
+            var booksReq = tx.objectStore('books').getAll();
+            tx.oncomplete = function () {
+              var loadedBooks = (booksReq.result && booksReq.result.length) ? booksReq.result : null;
+              var legacy = legacyReq.result && legacyReq.result.v;
+              var meta = metaReq.result && metaReq.result.v;
+
+              if (meta) {
+                if (Array.isArray(meta.deletedIds)) {
+                  meta.deletedIds.forEach(function (id) { if (state.deletedIds.indexOf(id) < 0) state.deletedIds.push(id); });
+                }
+                if (Array.isArray(meta.shelves)) state.shelves = meta.shelves;
+                if (meta.prefs) state.prefs = Object.assign({}, state.prefs, meta.prefs);
+              } else if (legacy) {
+                if (Array.isArray(legacy.shelves)) state.shelves = legacy.shelves;
+                if (legacy.prefs) state.prefs = Object.assign({}, state.prefs, legacy.prefs);
+              }
+              if (loadedBooks) {
+                state.books = mergeBooksSafe(state.books, loadedBooks);
+              } else if (legacy && Array.isArray(legacy.books) && legacy.books.length) {
+                state.books = mergeBooksSafe(state.books, legacy.books);
+                saveAllState(false);
+              }
+              syncSettingsUI(); renderCurrentView();
+            };
+          });
+        } catch (e) { console.error('DB init:', e); }
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+      else boot();
+    })();
+  </script>
+
+  <!-- ==================== SCRIPT 2: OPTIONAL FIREBASE CLOUD SYNC ==================== -->
+  <script type="module">
+    (async () => {
+      const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+      const CHUNK_CHARS = 140000;
+
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const [appMod, authMod, fsMod] = await withTimeout(Promise.all([
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+        ]), 5000);
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'fidibo-plus-turbo';
+        const cfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+        const app = appMod.initializeApp(cfg);
+        const auth = authMod.getAuth(app);
+        const db = fsMod.getFirestore(app);
+
+        const cred = (typeof __initial_auth_token !== 'undefined' && __initial_auth_token)
+          ? await withTimeout(authMod.signInWithCustomToken(auth, __initial_auth_token), 5000)
+          : await withTimeout(authMod.signInAnonymously(auth), 5000);
+        const user = cred && cred.user;
+        if (!user) return;
+
+        const metaRef = fsMod.doc(db, 'artifacts', appId, 'users', user.uid, 'library', 'meta');
+        const legacyRef = fsMod.doc(db, 'artifacts', appId, 'users', user.uid, 'library', 'main');
+        const booksCol = fsMod.collection(db, 'artifacts', appId, 'users', user.uid, 'books');
+        const chunksCol = fsMod.collection(db, 'artifacts', appId, 'users', user.uid, 'book_chunks');
+
+        const syncMeta = async (metaSnap) => {
+          if (!user || !metaSnap) return;
+          try {
+            await fsMod.setDoc(metaRef, { payload: JSON.stringify(metaSnap), updatedAt: Date.now() });
+            if (window.FidiboApp) window.FidiboApp.setSyncStatus(true, 'ذخیره ابری فعال است');
+          } catch (e) {}
+        };
+
+        const syncBook = async (book) => {
+          if (!user || !book || !book.id) return;
+          try {
+            const chaptersStr = JSON.stringify(book.chapters || []);
+            const chunks = [];
+            for (let i = 0; i < chaptersStr.length; i += CHUNK_CHARS) {
+              chunks.push(chaptersStr.slice(i, i + CHUNK_CHARS));
+            }
+            const metaBook = Object.assign({}, book, {
+              chunkCount: chunks.length,
+              updatedAt: book.updatedAt || Date.now()
+            });
+            delete metaBook.chapters;
+            delete metaBook.rawPages;
+            if (metaBook.coverImage && metaBook.coverImage.length > 250000) metaBook.coverImage = '';
+
+            await Promise.all(chunks.map((chunkData, idx) => {
+              const cRef = fsMod.doc(db, 'artifacts', appId, 'users', user.uid, 'book_chunks', book.id + '__' + idx);
+              return fsMod.setDoc(cRef, { bookId: book.id, idx, data: chunkData });
+            }));
+            const bRef = fsMod.doc(db, 'artifacts', appId, 'users', user.uid, 'books', book.id);
+            await fsMod.setDoc(bRef, metaBook);
+          } catch (e) {}
+        };
+
+        const deleteBook = async (bookId) => {
+          if (!user || !bookId) return;
+          try {
+            await fsMod.deleteDoc(fsMod.doc(db, 'artifacts', appId, 'users', user.uid, 'books', bookId));
+          } catch (e) {}
+        };
+
+        const syncAll = async (books, metaSnap) => {
+          if (!user) return;
+          await syncMeta(metaSnap);
+          for (const b of (books || [])) {
+            await syncBook(b);
+          }
+        };
+
+        const syncDown = async () => {
+          if (!user) return;
+          const [metaSnap, booksSnap, chunksSnap, legacySnap] = await withTimeout(Promise.all([
+            fsMod.getDoc(metaRef),
+            fsMod.getDocs(booksCol),
+            fsMod.getDocs(chunksCol),
+            fsMod.getDoc(legacyRef)
+          ]), 7000);
+
+          if (window.FidiboApp) window.FidiboApp.setSyncStatus(true, 'ذخیره ابری فعال است');
+
+          let metaData = {};
+          if (metaSnap.exists() && metaSnap.data().payload) {
+            try { metaData = JSON.parse(metaSnap.data().payload); } catch (e) {}
+          }
+
+          const chunksByBook = {};
+          chunksSnap.forEach((d) => {
+            const v = d.data();
+            if (!v || !v.bookId) return;
+            if (!chunksByBook[v.bookId]) chunksByBook[v.bookId] = [];
+            chunksByBook[v.bookId][v.idx || 0] = v.data || '';
+          });
+
+          const assembledBooks = [];
+          booksSnap.forEach((d) => {
+            const b = d.data();
+            if (!b || !b.id) return;
+            const parts = chunksByBook[b.id];
+            if (parts && parts.length) {
+              try {
+                b.chapters = JSON.parse(parts.join(''));
+                assembledBooks.push(b);
+              } catch (e) {}
+            } else if (Array.isArray(b.chapters) && b.chapters.length) {
+              assembledBooks.push(b);
+            }
+          });
+
+          if (legacySnap.exists() && legacySnap.data().payload) {
+            try {
+              const leg = JSON.parse(legacySnap.data().payload);
+              if (Array.isArray(leg.books)) {
+                leg.books.forEach((lb) => {
+                  if (lb && lb.id && !assembledBooks.some((x) => x.id === lb.id)) {
+                    assembledBooks.push(lb);
+                  }
+                });
+              }
+              if (!metaData.shelves && Array.isArray(leg.shelves)) metaData.shelves = leg.shelves;
+              if (!metaData.prefs && leg.prefs) metaData.prefs = leg.prefs;
+            } catch (e) {}
+          }
+
+          if (window.FidiboApp) {
+            window.FidiboApp.onCloudLoaded({
+              books: assembledBooks,
+              shelves: metaData.shelves,
+              prefs: metaData.prefs,
+              deletedIds: metaData.deletedIds
+            });
+          }
+        };
+
+        window.CloudSync = { syncMeta, syncBook, deleteBook, syncAll, syncDown };
+        await syncDown();
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
