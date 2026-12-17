@@ -1,0 +1,52 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  CI: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Prepare Android project
+        run: |
+          mkdir -p apk_build/www
+          cp index.html apk_build/www/index.html
+          cd apk_build
+          printf '%s\n' '{"name":"fidibo-plus","version":"1.0.0","private":true}' > package.json
+          printf '%s\n' '{"appId":"com.yosef.fidiboplus","appName":"\u0641\u06cc\u062f\u06cc\u0628\u0648 \u067e\u0644\u0627\u0633","webDir":"www","android":{"allowMixedContent":true}}' > capacitor.config.json
+          npm install @capacitor/core@6.2.0 @capacitor/cli@6.2.0 @capacitor/android@6.2.0
+          npx cap add android
+          npx cap sync android
+
+      - name: Build Android APK
+        run: |
+          cd apk_build/android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK file
+        uses: actions/upload-artifact@v4
+        with:
+          name: FidiboPlus-APK
+          path: apk_build/android/app/build/outputs/apk/debug/app-debug.apk
